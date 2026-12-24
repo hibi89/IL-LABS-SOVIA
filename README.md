@@ -1,13 +1,26 @@
 # IL LABS / SOVIA
 
-**AI 에이전트가 무엇을 하고 있는지, 어떤 데이터를 주고받아도 되는지 한곳에서 관리하는 AX 플랫폼**
+**AI가 어떤 데이터를 사용하고 무엇을 실행했는지 추적하고, 그 결과가 승인한 내용과 일치하는지 확인하는 AX 플랫폼**
 
-SOVIA is an AX platform concept for overseeing AI agents, coordinating human approvals, and controlling how data moves into and out of each connected agent.
+SOVIA is an AX platform concept for overseeing AI agents, coordinating human approvals, and controlling how data moves into and out of each connected agent. It aims to reconcile authorized actions with independently observed outcomes.
 
 > **설계 단계 · 2026-12-24**  
 > 이 저장소는 제품의 공개 설계와 개발 방향을 담고 있습니다. 실행 가능한 서비스와 데이터 게이트웨이는 아직 구현되지 않았습니다.
 
 [플랫폼 상세 설계](docs/PLATFORM.md) · [Creature 001 — BOA](docs/BOA.md) · [데이터 게이트웨이 계획](docs/DATA-GATEWAY.md) · [개발 순서](docs/ROADMAP.md)
+
+## 성공으로 표시된 주문이 원장에도 들어갔을까?
+
+주문이 100개에서 76개로 바뀌었습니다. 자동화는 성공을 알렸고 원장에도 76개가 있습니다. 하지만 그 행이 **같은 거래처의 다른 주문**이라면 담당자는 무엇을 믿어야 할까요?
+
+SOVIA는 최신 요청, 승인한 내용, 실행 시도, 목적지에서 확인한 기록을 연결합니다. 담당자는 일치하지 않는 건과 아직 확인할 수 없는 건을 구분하고, 재전송 전에 무엇을 조사해야 하는지 확인합니다.
+
+|보고 싶은 것|설계 문서|
+|---|---|
+|전력·장비부터 데이터, 권한, 관제까지 8개 계층|[플랫폼과 ORBIT의 역할](docs/PLATFORM.md)|
+|업무별 완료 조건, 분할 처리, 정정과 재시도|[결과 대조 규칙과 시험 사례](docs/OUTCOMES.md)|
+|첫 고객 가설과 설계 선택의 근거|[AX 조사와 실험의 한계](docs/RESEARCH.md)|
+|첫 시연부터 제한된 통제까지|[단계별 검증 계획](docs/ROADMAP.md)|
 
 ## SOVIA가 지키는 것
 
@@ -70,6 +83,6 @@ flowchart TD
 
 ## 개발 방향
 
-먼저 읽기 전용 관제로 실제 실행 흐름을 확인하고, 이후 승인과 복구를 연결합니다. 데이터 게이트웨이는 모의 정책 판정부터 시작해 지정한 연결 경로에서만 제한적으로 적용할 계획입니다. 단계별 검증 기준은 [로드맵](docs/ROADMAP.md)에 정리했습니다.
+먼저 합성 주문으로 화면을 검증하고 읽기 전용 연결에서 실행 기록과 원장을 대조한 뒤, 승인과 복구를 연결합니다. 데이터 게이트웨이는 모의 정책 판정부터 시작해 지정한 연결 경로에서만 제한적으로 적용할 계획입니다. 단계별 검증 기준은 [로드맵](docs/ROADMAP.md)에 정리했습니다.
 
 </details>

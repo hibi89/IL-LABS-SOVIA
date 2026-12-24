@@ -8,3 +8,5 @@ Before implementation import the approved blueprint and assign REQ IDs, module c
 ## 2026-12-24 KST
 
 [제품 개요](README.md)와 [단계별 검증 목표](docs/ROADMAP.md)는 공개 제안이다. 실제 연결 대상, 권한과 구현별 인수 조건은 착수 시 확정한다.
+
+[업무 결과 대조 초안](docs/OUTCOMES.md)의 O01–O12는 설계 사례 ID다. 정식 REQ·SWU 배정과 구현별 인수 조건 확정은 별도로 진행한다.
