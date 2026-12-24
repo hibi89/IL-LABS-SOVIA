@@ -3,3 +3,8 @@
 Product-specific requirements, SWUs and acceptance conditions: UNASSESSED.
 This is a placeholder, NOT authorization to reduce or invent product scope.
 Before implementation import the approved blueprint and assign REQ IDs, module contracts, dependencies and allowed paths.
+
+
+## 2026-12-24 KST
+
+[제품 개요](README.md)와 [단계별 검증 목표](docs/ROADMAP.md)는 공개 제안이다. 실제 연결 대상, 권한과 구현별 인수 조건은 착수 시 확정한다.
