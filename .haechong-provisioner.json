@@ -1,0 +1,12 @@
+{
+  "policy_branch": "kmong-productization",
+  "policy_repo": "hibi89/hackathon-command-center-2026",
+  "policy_sha": "f371043c4aae1ff48c9484f89463dc0c3848a804",
+  "product_implementation": "NOT_STARTED",
+  "product_verification": "UNASSESSED",
+  "project": "SOVIA | AX platform design for AI agent operations and data access control",
+  "repository": "hibi89/IL-LABS-SOVIA",
+  "request_id": "il-labs-sovia-20261224",
+  "schema_version": 1,
+  "visibility": "public"
+}
