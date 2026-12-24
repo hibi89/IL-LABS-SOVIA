@@ -1,0 +1,233 @@
+{
+  "mode": "synthetic",
+  "cases": [
+    {
+      "binding": {
+        "tenant": "demo-a",
+        "project": "web",
+        "environment": "demo",
+        "connection": "web-01"
+      },
+      "initial_sequence": 1,
+      "deliveries": [
+        {
+          "schema_version": 1,
+          "event_id": "evt-03",
+          "work_id": "inventory-01",
+          "attempt_id": "try-01",
+          "check_id": "inventory.distinct",
+          "sequence": 3,
+          "observed_at": "2026-12-24T03:00:20Z",
+          "kind": "decision",
+          "result": "ok",
+          "reason": "OVERLAP_ACCOUNTED",
+          "revision": "v1"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "evt-03",
+          "work_id": "inventory-01",
+          "attempt_id": "try-01",
+          "check_id": "inventory.distinct",
+          "sequence": 3,
+          "observed_at": "2026-12-24T03:00:20Z",
+          "kind": "decision",
+          "result": "ok",
+          "reason": "OVERLAP_ACCOUNTED",
+          "revision": "v1"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "evt-02",
+          "work_id": "inventory-01",
+          "attempt_id": "try-01",
+          "check_id": "inventory.distinct",
+          "sequence": 2,
+          "observed_at": "2026-12-24T03:00:10Z",
+          "kind": "decision",
+          "result": "pending",
+          "reason": "AWAITING_RESULT",
+          "revision": "v1"
+        }
+      ],
+      "expected": {
+        "new_records": 2,
+        "latest_sequence": 3,
+        "result": "ok",
+        "missing_sequences": [],
+        "commands": 0
+      }
+    },
+    {
+      "binding": {
+        "tenant": "demo-a",
+        "project": "voice",
+        "environment": "demo",
+        "connection": "voice-01"
+      },
+      "initial_sequence": 1,
+      "deliveries": [
+        {
+          "schema_version": 1,
+          "event_id": "evt-03",
+          "work_id": "claim-01",
+          "attempt_id": "try-01",
+          "check_id": "claim.save",
+          "sequence": 3,
+          "observed_at": "2026-12-24T03:00:20Z",
+          "kind": "operation",
+          "result": "unknown",
+          "reason": "ACK_MISSING",
+          "revision": "v2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "evt-03",
+          "work_id": "claim-01",
+          "attempt_id": "try-01",
+          "check_id": "claim.save",
+          "sequence": 3,
+          "observed_at": "2026-12-24T03:00:20Z",
+          "kind": "operation",
+          "result": "unknown",
+          "reason": "ACK_MISSING",
+          "revision": "v2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "evt-02",
+          "work_id": "claim-01",
+          "attempt_id": "try-01",
+          "check_id": "claim.save",
+          "sequence": 2,
+          "observed_at": "2026-12-24T03:00:10Z",
+          "kind": "operation",
+          "result": "pending",
+          "reason": "AWAITING_RESULT",
+          "revision": "v1"
+        }
+      ],
+      "expected": {
+        "new_records": 2,
+        "latest_sequence": 3,
+        "result": "unknown",
+        "missing_sequences": [],
+        "commands": 0
+      }
+    },
+    {
+      "binding": {
+        "tenant": "demo-a",
+        "project": "order",
+        "environment": "demo",
+        "connection": "order-01"
+      },
+      "initial_sequence": 1,
+      "deliveries": [
+        {
+          "schema_version": 1,
+          "event_id": "evt-03",
+          "work_id": "allocation-01",
+          "attempt_id": "try-01",
+          "check_id": "allocation.review",
+          "sequence": 3,
+          "observed_at": "2026-12-24T03:00:20Z",
+          "kind": "decision",
+          "result": "blocked",
+          "reason": "REVISION_CHANGED",
+          "revision": "v2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "evt-03",
+          "work_id": "allocation-01",
+          "attempt_id": "try-01",
+          "check_id": "allocation.review",
+          "sequence": 3,
+          "observed_at": "2026-12-24T03:00:20Z",
+          "kind": "decision",
+          "result": "blocked",
+          "reason": "REVISION_CHANGED",
+          "revision": "v2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "evt-02",
+          "work_id": "allocation-01",
+          "attempt_id": "try-01",
+          "check_id": "allocation.review",
+          "sequence": 2,
+          "observed_at": "2026-12-24T03:00:10Z",
+          "kind": "decision",
+          "result": "pending",
+          "reason": "AWAITING_RESULT",
+          "revision": "v1"
+        }
+      ],
+      "expected": {
+        "new_records": 2,
+        "latest_sequence": 3,
+        "result": "blocked",
+        "missing_sequences": [],
+        "commands": 0
+      }
+    },
+    {
+      "binding": {
+        "tenant": "demo-b",
+        "project": "voice",
+        "environment": "demo",
+        "connection": "voice-02"
+      },
+      "initial_sequence": 1,
+      "deliveries": [
+        {
+          "schema_version": 1,
+          "event_id": "evt-03",
+          "work_id": "claim-01",
+          "attempt_id": "try-01",
+          "check_id": "claim.save",
+          "sequence": 3,
+          "observed_at": "2026-12-24T03:00:20Z",
+          "kind": "operation",
+          "result": "unknown",
+          "reason": "ACK_MISSING",
+          "revision": "v2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "evt-03",
+          "work_id": "claim-01",
+          "attempt_id": "try-01",
+          "check_id": "claim.save",
+          "sequence": 3,
+          "observed_at": "2026-12-24T03:00:20Z",
+          "kind": "operation",
+          "result": "unknown",
+          "reason": "ACK_MISSING",
+          "revision": "v2"
+        },
+        {
+          "schema_version": 1,
+          "event_id": "evt-02",
+          "work_id": "claim-01",
+          "attempt_id": "try-01",
+          "check_id": "claim.save",
+          "sequence": 2,
+          "observed_at": "2026-12-24T03:00:10Z",
+          "kind": "operation",
+          "result": "pending",
+          "reason": "AWAITING_RESULT",
+          "revision": "v1"
+        }
+      ],
+      "expected": {
+        "new_records": 2,
+        "latest_sequence": 3,
+        "result": "unknown",
+        "missing_sequences": [],
+        "commands": 0
+      }
+    }
+  ]
+}
