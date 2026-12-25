@@ -1,5 +1,7 @@
 # IL LABS / SOVIA
 
+> **[ML05–10 · 검토 시간과 기한 초과 분석](docs/ML-OPS.md)** · Python 3.11에서 `python -m sovia_ml examples/ops/review.json` 실행. 합성 데모만 검증했고 BOA는 기존 규칙을 유지합니다. 아래 ML01–04는 주간 분석과 기존 예제입니다.
+
 > **해커톤 개발팀 · [공통 ML 시작하기](docs/ML-START.md)**
 > Python 3.11 환경에서 `python -m sovia_ml.demo`로 7개 합성 사례를 실행하세요. [API](docs/ML-API.md) · [비교 결과](docs/ML-EVALUATION.md) · [작업 범위](docs/ML-SCOPE.md)
 > **Hackathon teams** — [Offline examples and integration guide](docs/ML-START.md). Read-only estimates. Check each event’s code reuse rules before integrating.

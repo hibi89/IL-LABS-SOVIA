@@ -1,5 +1,7 @@
 # SOVIA ML · 해커톤 개발팀 시작점
 
+> **[ML05–10 · 검토 시간과 기한 초과 분석](ML-OPS.md)** · Python 3.11에서 `python -m sovia_ml examples/ops/review.json` 실행. 합성 데모만 검증했고 BOA는 기존 규칙을 유지합니다. 아래 ML01–04는 주간 분석과 기존 예제입니다.
+
 **먼저 자기 팀의 JSON 한 개를 실행하세요.** 이 브랜치에서 공통 분석기를 실행하고 예제에 맞춰 각 팀 백엔드에서 읽기 전용 어댑터를 작성하면 됩니다. 대회용 서비스 연결, 실제 데이터 연계, 제출과 운영 승인은 포함되어 있지 않습니다.
 
 **English quick start** — Run the commands below with Python 3.11. Use synthetic counts only. The service produces advisory estimates and deterministic replays. All seven profiles work offline. The five operations profiles accept weekly aggregates only. No external connector, execution or approval is provided. Check the event's eligibility rules before reusing any code or fixtures.

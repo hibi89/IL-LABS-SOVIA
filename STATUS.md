@@ -1,5 +1,7 @@
 # STATUS — IL-LABS-SOVIA
 
+> **[ML05–10 · 검토 시간과 기한 초과 분석](docs/ML-OPS.md)** · Python 3.11에서 `python -m sovia_ml examples/ops/review.json` 실행. 합성 데모만 검증했고 BOA는 기존 규칙을 유지합니다. 아래 ML01–04는 주간 분석과 기존 예제입니다.
+
 ## 2026-12-25 · feature/sovia-ml
 
 ML01–04 모듈 구현과 로컬 단위·HTTP 검사 완료. 공통 플랫폼 P1 전체 UNASSESSED. P2, CI, 실서비스 통합 및 독립 감사 NOT_RUN. 판매·운영·출품 HOLD. 기존 NOT_STARTED 표시는 부트스트랩 시점 기록이다.

@@ -1,5 +1,7 @@
 # sovia.ml/1 · 로컬 인터페이스
 
+> **[ML05–10 · 검토 시간과 기한 초과 분석](ML-OPS.md)** · Python 3.11에서 `python -m sovia_ml examples/ops/review.json` 실행. 합성 데모만 검증했고 BOA는 기존 규칙을 유지합니다. 아래 ML01–04는 주간 분석과 기존 예제입니다.
+
 [팀별 시작점](ML-START.md) · [실행 예제](../examples/) · [Python 구현](../sovia_ml/adapters.py)
 
 Python 3.11, 표준 라이브러리. 작업 디렉터리는 저장소 루트입니다. 실행마다 입력을 다시 계산하며 학습 상태를 저장하지 않습니다.

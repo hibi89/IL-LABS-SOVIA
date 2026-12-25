@@ -1,5 +1,7 @@
 # SOVIA ML · 구현 범위
 
+> **[ML05–10 · 검토 시간과 기한 초과 분석](ML-OPS.md)** · Python 3.11에서 `python -m sovia_ml examples/ops/review.json` 실행. 합성 데모만 검증했고 BOA는 기존 규칙을 유지합니다. 아래 ML01–04는 주간 분석과 기존 예제입니다.
+
 기준 커밋 `20d06e164d098637db64780166a3fb6f29544042` · 브랜치 `feature/sovia-ml`
 
 사용자가 요청한 공통 예측·이상 탐지·위험·시나리오 비교·설명 모듈과 해커톤 개발자 인계를 이 작업 단위로 한정한다. [플랫폼](PLATFORM.md), [데이터 게이트웨이](DATA-GATEWAY.md), [업무 결과](OUTCOMES.md)의 정책과 증거 구분을 따른다. 아래 번호는 이번 모듈 전용이다.

@@ -1,5 +1,7 @@
 # REQUIREMENTS — IL-LABS-SOVIA
 
+> **[ML05–10 · 검토 시간과 기한 초과 분석](docs/ML-OPS.md)** · Python 3.11에서 `python -m sovia_ml examples/ops/review.json` 실행. 합성 데모만 검증했고 BOA는 기존 규칙을 유지합니다. 아래 ML01–04는 주간 분석과 기존 예제입니다.
+
 ## 2026-12-25 · feature/sovia-ml
 
 [ML01–04의 승인 범위와 인수 조건](docs/ML-SCOPE.md) · [API 계약](docs/ML-API.md). 기존 플랫폼 전체의 미배정 범위와 구분한다.

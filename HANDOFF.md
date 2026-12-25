@@ -1,5 +1,9 @@
 # HANDOFF — IL-LABS-SOVIA
 
+> **[ML05–10 · 검토 시간과 기한 초과 분석](docs/ML-OPS.md)** · Python 3.11에서 `python -m sovia_ml examples/ops/review.json` 실행. 합성 데모만 검증했고 BOA는 기존 규칙을 유지합니다. 아래 ML01–04는 주간 분석과 기존 예제입니다.
+
+구현 기준 4e01abe, feature/sovia-ml. 다음 검증은 독립 기간의 실제 검토 분과 미결 자료 확보부터 시작한다. docs/ML-PLAN-v2.md의 채택 조건을 고정하고 python -m benchmarks.verify로 합성 결과부터 대조한다.
+
 ## 2026-12-25 · feature/sovia-ml
 
 이 브랜치는 [팀별 인계](docs/ML-START.md)부터 확인한다. feature/sovia-ml의 커밋을 고정하고 팀별 어댑터는 각 프로젝트에서 개발한다. 공통 사건 ID와 revision을 확인하고 미확인 근거는 유지한다. 사용자 요청은 공통 분석 모듈 및 문서 공개 범위다. 기존 부트스트랩 시점의 기록은 아래에 보존한다.

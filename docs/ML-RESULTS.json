@@ -1,0 +1,702 @@
+{
+  "followup": {
+    "deployment": "hold",
+    "evaluated": 1857,
+    "retained_rule": 3,
+    "runs": [
+      {
+        "candidate": {
+          "false_alarms": 8,
+          "fnr": 0.12244897959183673,
+          "fpr": 0.18181818181818182,
+          "missed": 6
+        },
+        "evaluated": 93,
+        "gain": 0.22580645161290322,
+        "pending": 7,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 2,
+          "fnr": 0.30612244897959184,
+          "fpr": 0.045454545454545456,
+          "missed": 15
+        },
+        "safe": false,
+        "seed": 3100,
+        "threshold": 0.45
+      },
+      {
+        "candidate": {
+          "false_alarms": 2,
+          "fnr": 0.25,
+          "fpr": 0.04,
+          "missed": 11
+        },
+        "evaluated": 94,
+        "gain": 0.0851063829787234,
+        "pending": 6,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 1,
+          "fnr": 0.3181818181818182,
+          "fpr": 0.02,
+          "missed": 14
+        },
+        "safe": true,
+        "seed": 3101,
+        "threshold": 0.7
+      },
+      {
+        "candidate": {
+          "false_alarms": 4,
+          "fnr": 0.1956521739130435,
+          "fpr": 0.0975609756097561,
+          "missed": 9
+        },
+        "evaluated": 87,
+        "gain": 0.3103448275862069,
+        "pending": 13,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 1,
+          "fnr": 0.41304347826086957,
+          "fpr": 0.024390243902439025,
+          "missed": 19
+        },
+        "safe": false,
+        "seed": 3102,
+        "threshold": 0.45
+      },
+      {
+        "candidate": {
+          "false_alarms": 6,
+          "fnr": 0.21052631578947367,
+          "fpr": 0.10526315789473684,
+          "missed": 8
+        },
+        "evaluated": 95,
+        "gain": 0.2631578947368421,
+        "pending": 5,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 4,
+          "fnr": 0.4473684210526316,
+          "fpr": 0.07017543859649122,
+          "missed": 17
+        },
+        "safe": true,
+        "seed": 3103,
+        "threshold": 0.55
+      },
+      {
+        "candidate": {
+          "false_alarms": 3,
+          "fnr": 0.24489795918367346,
+          "fpr": 0.061224489795918366,
+          "missed": 12
+        },
+        "evaluated": 98,
+        "gain": 0.08163265306122448,
+        "pending": 2,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 2,
+          "fnr": 0.30612244897959184,
+          "fpr": 0.04081632653061224,
+          "missed": 15
+        },
+        "safe": true,
+        "seed": 3104,
+        "threshold": 0.65
+      },
+      {
+        "candidate": {
+          "false_alarms": 1,
+          "fnr": 0.125,
+          "fpr": 0.018867924528301886,
+          "missed": 5
+        },
+        "evaluated": 93,
+        "gain": 0.12903225806451613,
+        "pending": 7,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 1,
+          "fnr": 0.225,
+          "fpr": 0.018867924528301886,
+          "missed": 9
+        },
+        "safe": true,
+        "seed": 3105,
+        "threshold": 0.6
+      },
+      {
+        "candidate": {
+          "false_alarms": 3,
+          "fnr": 0.15384615384615385,
+          "fpr": 0.05555555555555555,
+          "missed": 6
+        },
+        "evaluated": 93,
+        "gain": 0.1827956989247312,
+        "pending": 7,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 2,
+          "fnr": 0.3076923076923077,
+          "fpr": 0.037037037037037035,
+          "missed": 12
+        },
+        "safe": true,
+        "seed": 3106,
+        "threshold": 0.45
+      },
+      {
+        "candidate": {
+          "false_alarms": 2,
+          "fnr": 0.34210526315789475,
+          "fpr": 0.037037037037037035,
+          "missed": 13
+        },
+        "evaluated": 92,
+        "gain": 0.10869565217391304,
+        "pending": 8,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 3,
+          "fnr": 0.42105263157894735,
+          "fpr": 0.05555555555555555,
+          "missed": 16
+        },
+        "safe": true,
+        "seed": 3107,
+        "threshold": 0.65
+      },
+      {
+        "candidate": {
+          "false_alarms": 2,
+          "fnr": 0.21212121212121213,
+          "fpr": 0.034482758620689655,
+          "missed": 7
+        },
+        "evaluated": 91,
+        "gain": 0.12087912087912088,
+        "pending": 9,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 4,
+          "fnr": 0.30303030303030304,
+          "fpr": 0.06896551724137931,
+          "missed": 10
+        },
+        "safe": true,
+        "seed": 3108,
+        "threshold": 0.65
+      },
+      {
+        "candidate": {
+          "false_alarms": 1,
+          "fnr": 0.27906976744186046,
+          "fpr": 0.01818181818181818,
+          "missed": 12
+        },
+        "evaluated": 98,
+        "gain": 0.061224489795918366,
+        "pending": 2,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 4,
+          "fnr": 0.3023255813953488,
+          "fpr": 0.07272727272727272,
+          "missed": 13
+        },
+        "safe": true,
+        "seed": 3109,
+        "threshold": 0.7
+      },
+      {
+        "candidate": {
+          "false_alarms": 2,
+          "fnr": 0.19148936170212766,
+          "fpr": 0.0425531914893617,
+          "missed": 9
+        },
+        "evaluated": 94,
+        "gain": 0.02127659574468085,
+        "pending": 6,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 1,
+          "fnr": 0.2127659574468085,
+          "fpr": 0.02127659574468085,
+          "missed": 10
+        },
+        "safe": true,
+        "seed": 3110,
+        "threshold": 0.6
+      },
+      {
+        "candidate": {
+          "false_alarms": 3,
+          "fnr": 0.16326530612244897,
+          "fpr": 0.06666666666666667,
+          "missed": 8
+        },
+        "evaluated": 94,
+        "gain": 0.13829787234042554,
+        "pending": 6,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 1,
+          "fnr": 0.2653061224489796,
+          "fpr": 0.022222222222222223,
+          "missed": 13
+        },
+        "safe": true,
+        "seed": 3111,
+        "threshold": 0.5
+      },
+      {
+        "candidate": {
+          "false_alarms": 3,
+          "fnr": 0.10638297872340426,
+          "fpr": 0.06,
+          "missed": 5
+        },
+        "evaluated": 97,
+        "gain": 0.12371134020618557,
+        "pending": 3,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 0,
+          "fnr": 0.2127659574468085,
+          "fpr": 0.0,
+          "missed": 10
+        },
+        "safe": false,
+        "seed": 3112,
+        "threshold": 0.45
+      },
+      {
+        "candidate": {
+          "false_alarms": 2,
+          "fnr": 0.28888888888888886,
+          "fpr": 0.04,
+          "missed": 13
+        },
+        "evaluated": 95,
+        "gain": 0.2,
+        "pending": 5,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 0,
+          "fnr": 0.4444444444444444,
+          "fpr": 0.0,
+          "missed": 20
+        },
+        "safe": true,
+        "seed": 3113,
+        "threshold": 0.6
+      },
+      {
+        "candidate": {
+          "false_alarms": 3,
+          "fnr": 0.2647058823529412,
+          "fpr": 0.05357142857142857,
+          "missed": 9
+        },
+        "evaluated": 90,
+        "gain": 0.0,
+        "pending": 10,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 3,
+          "fnr": 0.2647058823529412,
+          "fpr": 0.05357142857142857,
+          "missed": 9
+        },
+        "safe": true,
+        "seed": 3114,
+        "threshold": null
+      },
+      {
+        "candidate": {
+          "false_alarms": 2,
+          "fnr": 0.30952380952380953,
+          "fpr": 0.038461538461538464,
+          "missed": 13
+        },
+        "evaluated": 94,
+        "gain": 0.0425531914893617,
+        "pending": 6,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 6,
+          "fnr": 0.30952380952380953,
+          "fpr": 0.11538461538461539,
+          "missed": 13
+        },
+        "safe": true,
+        "seed": 3115,
+        "threshold": 0.75
+      },
+      {
+        "candidate": {
+          "false_alarms": 4,
+          "fnr": 0.3469387755102041,
+          "fpr": 0.0975609756097561,
+          "missed": 17
+        },
+        "evaluated": 90,
+        "gain": 0.0,
+        "pending": 10,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 4,
+          "fnr": 0.3469387755102041,
+          "fpr": 0.0975609756097561,
+          "missed": 17
+        },
+        "safe": true,
+        "seed": 3116,
+        "threshold": null
+      },
+      {
+        "candidate": {
+          "false_alarms": 1,
+          "fnr": 0.4186046511627907,
+          "fpr": 0.02,
+          "missed": 18
+        },
+        "evaluated": 93,
+        "gain": -0.11827956989247312,
+        "pending": 7,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 5,
+          "fnr": 0.3023255813953488,
+          "fpr": 0.1,
+          "missed": 13
+        },
+        "safe": false,
+        "seed": 3117,
+        "threshold": 0.75
+      },
+      {
+        "candidate": {
+          "false_alarms": 2,
+          "fnr": 0.19047619047619047,
+          "fpr": 0.047619047619047616,
+          "missed": 8
+        },
+        "evaluated": 84,
+        "gain": 0.0,
+        "pending": 16,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 2,
+          "fnr": 0.19047619047619047,
+          "fpr": 0.047619047619047616,
+          "missed": 8
+        },
+        "safe": true,
+        "seed": 3118,
+        "threshold": null
+      },
+      {
+        "candidate": {
+          "false_alarms": 6,
+          "fnr": 0.07317073170731707,
+          "fpr": 0.11764705882352941,
+          "missed": 3
+        },
+        "evaluated": 92,
+        "gain": 0.14130434782608695,
+        "pending": 8,
+        "quarantined": 2,
+        "rule": {
+          "false_alarms": 1,
+          "fnr": 0.21951219512195122,
+          "fpr": 0.0196078431372549,
+          "missed": 9
+        },
+        "safe": false,
+        "seed": 3119,
+        "threshold": 0.55
+      }
+    ],
+    "simulation_pass": false,
+    "violations": 5,
+    "vs": {
+      "gain": 0.1059,
+      "interval": [
+        0.0623,
+        0.1489
+      ]
+    }
+  },
+  "initial": [
+    {
+      "by_kind_mae": {
+        "special": 1.5606,
+        "standard": 1.4055
+      },
+      "deployment": "hold",
+      "drift_reason": "outside_training_range",
+      "evaluated": 96,
+      "fallback": 0,
+      "fallback_rate": 0.0,
+      "mae": {
+        "by_kind": 4.375,
+        "fixed5": 9.9375,
+        "lad": 1.4863
+      },
+      "net_benefit_currency": null,
+      "pending": 4,
+      "pending_rate": 0.04,
+      "quarantined": 2,
+      "seed": 76,
+      "simulation_pass": true,
+      "task": "nebius",
+      "train": 285,
+      "tune": 95,
+      "vs": {
+        "by_kind": {
+          "gain": 2.8887,
+          "interval": [
+            2.2835,
+            3.5546
+          ]
+        },
+        "fixed5": {
+          "gain": 8.4512,
+          "interval": [
+            7.4087,
+            9.5584
+          ]
+        }
+      }
+    },
+    {
+      "by_kind_mae": {
+        "special": 1.3046,
+        "standard": 1.3519
+      },
+      "deployment": "hold",
+      "drift_reason": "outside_training_range",
+      "evaluated": 93,
+      "fallback": 0,
+      "fallback_rate": 0.0,
+      "mae": {
+        "by_kind": 4.7419,
+        "fixed5": 9.7849,
+        "lad": 1.3275
+      },
+      "net_benefit_currency": null,
+      "pending": 7,
+      "pending_rate": 0.07,
+      "quarantined": 2,
+      "seed": 2027,
+      "simulation_pass": true,
+      "task": "nebius",
+      "train": 279,
+      "tune": 88,
+      "vs": {
+        "by_kind": {
+          "gain": 3.4144,
+          "interval": [
+            2.6596,
+            4.205
+          ]
+        },
+        "fixed5": {
+          "gain": 8.4574,
+          "interval": [
+            7.2822,
+            9.6295
+          ]
+        }
+      }
+    },
+    {
+      "by_kind_loss": {
+        "special": 0.1154,
+        "standard": 0.1667
+      },
+      "candidate": {
+        "false_alarms": 10,
+        "fnr": 0.02127659574468085,
+        "fpr": 0.2127659574468085,
+        "missed": 1
+      },
+      "deployment": "hold",
+      "drift_reason": "outside_training_range",
+      "evaluated": 94,
+      "fallback": 0,
+      "fallback_rate": 0.0,
+      "net_benefit_currency": null,
+      "pending": 6,
+      "pending_rate": 0.06,
+      "quarantined": 2,
+      "rule": {
+        "false_alarms": 2,
+        "fnr": 0.19148936170212766,
+        "fpr": 0.0425531914893617,
+        "missed": 9
+      },
+      "seed": 76,
+      "simulation_pass": false,
+      "task": "machine-age",
+      "threshold": 0.25,
+      "train": 289,
+      "tune": 95,
+      "vs": {
+        "gain": 0.1702,
+        "interval": [
+          0.0,
+          0.3511
+        ]
+      }
+    },
+    {
+      "by_kind_loss": {
+        "special": 0.3778,
+        "standard": 0.2979
+      },
+      "candidate": {
+        "false_alarms": 25,
+        "fnr": 0.06060606060606061,
+        "fpr": 0.423728813559322,
+        "missed": 2
+      },
+      "deployment": "hold",
+      "drift_reason": "outside_training_range",
+      "evaluated": 92,
+      "fallback": 0,
+      "fallback_rate": 0.0,
+      "net_benefit_currency": null,
+      "pending": 8,
+      "pending_rate": 0.08,
+      "quarantined": 2,
+      "rule": {
+        "false_alarms": 4,
+        "fnr": 0.42424242424242425,
+        "fpr": 0.06779661016949153,
+        "missed": 14
+      },
+      "seed": 2027,
+      "simulation_pass": false,
+      "task": "machine-age",
+      "threshold": 0.15,
+      "train": 285,
+      "tune": 94,
+      "vs": {
+        "gain": 0.163,
+        "interval": [
+          -0.0652,
+          0.4239
+        ]
+      }
+    },
+    {
+      "deployment": "hold",
+      "drift_reason": "outside_training_range",
+      "evaluated": 90,
+      "fallback": 0,
+      "fallback_rate": 0.0,
+      "net_benefit_currency": null,
+      "pending": 10,
+      "pending_rate": 0.1,
+      "quarantined": 2,
+      "seed": 76,
+      "task": "traceback",
+      "top10": {
+        "model": {
+          "found": 8,
+          "unknown": 1
+        },
+        "original": {
+          "found": 4,
+          "unknown": 1
+        }
+      },
+      "train": 287,
+      "tune": 94
+    },
+    {
+      "deployment": "hold",
+      "drift_reason": "outside_training_range",
+      "evaluated": 94,
+      "fallback": 0,
+      "fallback_rate": 0.0,
+      "net_benefit_currency": null,
+      "pending": 6,
+      "pending_rate": 0.06,
+      "quarantined": 2,
+      "seed": 2027,
+      "task": "traceback",
+      "top10": {
+        "model": {
+          "found": 9,
+          "unknown": 1
+        },
+        "original": {
+          "found": 2,
+          "unknown": 0
+        }
+      },
+      "train": 281,
+      "tune": 93
+    },
+    {
+      "deployment": "hold",
+      "drift_reason": "outside_training_range",
+      "evaluated": 93,
+      "fallback": 0,
+      "fallback_rate": 0.0,
+      "net_benefit_currency": null,
+      "pending": 7,
+      "pending_rate": 0.07,
+      "quarantined": 2,
+      "seed": 76,
+      "task": "twin",
+      "top10": {
+        "model": {
+          "found": 6,
+          "unknown": 1
+        },
+        "original": {
+          "found": 3,
+          "unknown": 0
+        }
+      },
+      "train": 284,
+      "tune": 98
+    },
+    {
+      "deployment": "hold",
+      "drift_reason": "outside_training_range",
+      "evaluated": 94,
+      "fallback": 0,
+      "fallback_rate": 0.0,
+      "net_benefit_currency": null,
+      "pending": 6,
+      "pending_rate": 0.06,
+      "quarantined": 2,
+      "seed": 2027,
+      "task": "twin",
+      "top10": {
+        "model": {
+          "found": 9,
+          "unknown": 0
+        },
+        "original": {
+          "found": 4,
+          "unknown": 0
+        }
+      },
+      "train": 284,
+      "tune": 92
+    }
+  ]
+}
