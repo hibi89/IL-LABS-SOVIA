@@ -2,7 +2,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import Invalid, analyze
+from . import Invalid, analyze, advise, review_impact
 
 LIMIT = 65536
 
@@ -13,12 +13,20 @@ def unique(pairs):
     return dict(pairs)
 
 
-def run(raw):
+def run(raw, route=None):
     if len(raw) > LIMIT:
         return 413, {"error": "payload_too_large"}
     try:
         data = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique)
-        return 200, analyze(data)
+        schema = data.get("schema") if type(data) is dict else None
+        endpoint, handler = "/v1/analyze", analyze
+        if schema == "sovia.ops/1":
+            endpoint, handler = "/v2/advise", advise
+        elif schema == "sovia.review/1":
+            endpoint, handler = "/v2/review", review_impact
+        if route is not None and route != endpoint:
+            raise Invalid("route_schema_mismatch")
+        return 200, handler(data)
     except Invalid as ex:
         return 422, {"error": str(ex)}
     except (ValueError, RecursionError):

@@ -1,5 +1,7 @@
-"""Public API for SOVIA weekly advisory analytics."""
+"""Public API for SOVIA advisory analytics."""
 from .adapters import analyze
 from .core import Invalid
 
-__all__ = ["analyze", "Invalid"]
+from .operations import advise, current, review_impact
+
+__all__ = ["analyze", "Invalid", "advise", "current", "review_impact"]

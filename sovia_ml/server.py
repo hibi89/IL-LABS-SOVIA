@@ -21,7 +21,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
-        if self.path != "/v1/analyze":
+        if self.path not in ("/v1/analyze", "/v2/advise", "/v2/review"):
             return self.reply(404, {"error": "unknown_route"})
         if (self.headers.get("Origin") is not None or
                 self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}"):
@@ -38,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
         raw = self.rfile.read(size)
         if len(raw) != size:
             return self.reply(400, {"error": "truncated_body"})
-        self.reply(*run(raw))
+        self.reply(*run(raw, self.path))
 
 
 def local_server(port=8765):
@@ -47,7 +47,7 @@ def local_server(port=8765):
 
 if __name__ == "__main__":
     with local_server() as server:
-        print("POST http://127.0.0.1:8765/v1/analyze", flush=True)
+        print("POST http://127.0.0.1:8765  /v1/analyze  /v2/advise  /v2/review", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

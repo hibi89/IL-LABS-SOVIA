@@ -9,6 +9,7 @@ from sovia_ml.core import predict, MODELS
 def compare(rows):
     errors = Counter()
     choices = Counter()
+    excess = Counter()
     wins = ties = 0
     for row in rows:
         values = row["y"]
@@ -18,7 +19,9 @@ def compare(rows):
         for i in range(len(values)-4, len(values)):
             past = values[max(0, i-104):i]
             result = predict(past, {"baseline": 0})
-            choices[result["challenger"]["model"]] += 1
+            choice = result["challenger"]["model"]
+            choices[choice] += 1
+            excess[choice] += abs(values[i]-result["challenger"]["forecast"]) - abs(values[i]-MODELS["mean4"](past))
             scores["auto"] += abs(values[i] - result["challenger"]["forecast"])
             for name, fn in MODELS.items():
                 scores[name] += abs(values[i] - fn(past))
@@ -27,7 +30,7 @@ def compare(rows):
         wins += diff > 1e-8
         ties += abs(diff) <= 1e-8
     n = sum(choices.values())
-    return dict(items=len(rows), predictions=n, selections=dict(choices),
+    return dict(excess_mae_by_choice={k:round(v/choices[k],5) for k,v in excess.items()}, items=len(rows), predictions=n, selections=dict(choices),
                 mae={k: round(v/n, 5) for k, v in errors.items()},
                 wins=wins, ties=ties, losses=len(rows)-wins-ties)
 
