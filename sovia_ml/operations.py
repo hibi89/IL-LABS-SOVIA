@@ -74,8 +74,9 @@ def available(rows, scope, cutoff):
 
 
 class Advisor:
-    def __init__(self, rows, scope, cutoff):
+    def __init__(self, rows, scope, cutoff, *, fit=True, exclude=()):
         completed, self.groups = available(rows, scope, cutoff)
+        completed = [r for r in completed if r["group"] not in exclude]
         self.scope = dict(scope)
         self.cutoff = cutoff
         self.task = scope["task"]
@@ -94,7 +95,7 @@ class Advisor:
         self.kinds = sorted(k for k,n in counts.items() if n >= 5)
         rows = [r for r in rows if r["kind"] in self.kinds]
         self.n = len(rows)
-        if len(rows) < 40 or len(self.kinds) > 12:
+        if not fit or len(rows) < 40 or len(self.kinds) > 12:
             return
         y = [r["outcome"] for r in rows]
         if not self.duration and min(sum(y), len(y)-sum(y)) < 5:
@@ -162,10 +163,19 @@ def current(result, case, now):
     """Filter stale or cross-scope records again immediately before rendering."""
     return (type(result) is dict and type(case) is dict and type(now) is int
             and result.get("schema") == "sovia.ops/1"
+            and result.get("deployment") == "hold" and result.get("task") in ONLINE
             and result.get("advisory_only") is True and result.get("model_version") == VERSION
             and all(k in case and result.get(k) == case[k] for k in (*SCOPE, "case_id", "revision"))
             and type(case.get("at")) is int and result.get("observed_at") == case["at"]
             and result.get("expires_at") == case["at"]+900 and case["at"] <= now < case["at"]+900)
+
+
+def build(request, cutoff, exclude):
+    check(type(request["enabled"]) is bool, "invalid_enabled")
+    version = label(request["version"])
+    age = count(request["now"], cutoff, MAX_TIME) - cutoff
+    fit = request["enabled"] and version == VERSION and age < 900
+    return Advisor(request["training"], request["scope"], cutoff, fit=fit, exclude=exclude)
 
 
 def advise(request):
@@ -177,7 +187,7 @@ def advise(request):
     case = request["case"]
     check(scope_of(case) == scope_of(scope), "scope_mismatch")
     validate_case(case, scope["task"])
-    engine = Advisor(request["training"], scope, case["at"])
+    engine = build(request, case["at"], {case["group"]})
     return engine.score(case, request["now"], request["enabled"], request["version"])
 
 def review_impact(request):
@@ -206,7 +216,7 @@ def review_impact(request):
     check(len(times) == 1, "mixed_snapshot")
     cutoff = times.pop()
     check(count(request["now"], cutoff, MAX_TIME) < cutoff + 900, "expired")
-    engine = Advisor(request["training"], scope, cutoff)
+    engine = build(request, cutoff, groups)
     scored = [(item["amount"], engine.score(item["case"], request["now"],
                                             request["enabled"], request["version"]))
               for item in cases]
@@ -224,4 +234,3 @@ def review_impact(request):
                 observed_at=cutoff, expires_at=cutoff+900, model_version=VERSION,
                 snapshots=[dict(case_id=s["case_id"], revision=s["revision"]) for _,s in scored],
                 comparisons=results)
-

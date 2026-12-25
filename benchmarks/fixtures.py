@@ -24,4 +24,3 @@ if __name__ == "__main__":
     for name, request in [("review",batch()), ("nebius",fixture("nebius")),
                           ("boa",fixture("machine-age"))]:
         Path(f"examples/ops/{name}.json").write_text(json.dumps(request,indent=2)+"\n", encoding="utf8")
-

@@ -34,7 +34,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(400, {"error": "invalid_length"})
         size = int(sizes[0])
         if size > LIMIT:
-            return self.reply(413, {"error": "payload_too_large"})
+            self.reply(413, {"error": "payload_too_large"})
+            # Closing with unread bytes can reset the connection on Windows.
+            # Discard a bounded prefix only, without parsing or delaying the reply.
+            self.connection.settimeout(0.2)
+            try:
+                self.rfile.read(min(size, 2 * LIMIT))
+            except OSError:
+                pass
+            return
         raw = self.rfile.read(size)
         if len(raw) != size:
             return self.reply(400, {"error": "truncated_body"})

@@ -68,4 +68,3 @@ class Estimator:
     def score(self, row):
         result = dot(self.weights, self.transform(row))
         return max(0, result) if self.duration else sigmoid(result)
-
