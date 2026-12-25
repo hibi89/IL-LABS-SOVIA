@@ -1,5 +1,11 @@
 # IL LABS / SOVIA
 
+## 2026-12-25 · 해커톤 적용 범위
+
+[일곱 작품 구성과 검증 현황](https://github.com/hibi89/hackathon-command-center-2026/blob/main/projects/SOVIA.md) · [ML 분석 설계](docs/ML-ANALYSIS.md) · [연구 기준](docs/AUTONOMOUS-RESEARCH.md)
+
+BOA는 업무 권한을 관리하고 ORBIT은 실행을 관찰한다. Simulation Lab에서 장애를 재현하고 QE로 추가 시험을 설계한다. ML은 검토 시간과 지연을 예측하는 후보로 평가한다. 각 출품작은 자체 예제로 동작하도록 설계하며 공통 모듈 도입 여부와 성능은 별도로 검증한다.
+
 **AI가 어떤 데이터를 사용하고 무엇을 실행했는지 추적하고, 그 결과가 승인한 내용과 일치하는지 확인하는 AX 플랫폼**
 
 SOVIA is an AX platform concept for overseeing AI agents, coordinating human approvals, and controlling how data moves into and out of each connected agent. It aims to reconcile authorized actions with independently observed outcomes.
