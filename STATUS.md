@@ -1,5 +1,11 @@
 # STATUS — IL-LABS-SOVIA
 
+## 2026-12-25 · feature/sovia-ml
+
+ML01–04 모듈 구현과 로컬 단위·HTTP 검사 완료. 공통 플랫폼 P1 전체 UNASSESSED. P2, CI, 실서비스 통합 및 독립 감사 NOT_RUN. 판매·운영·출품 HOLD. 기존 NOT_STARTED 표시는 부트스트랩 시점 기록이다.
+
+## 이전 기록
+
 Bootstrap documents exist. P1 implementation: NOT_STARTED / UNASSESSED.
 P2 verification: NOT_RUN / UNASSESSED. Production and commercial GO: HOLD.
 Request: il-labs-sovia-20261224; pinned canonical SHA: f371043c4aae1ff48c9484f89463dc0c3848a804.

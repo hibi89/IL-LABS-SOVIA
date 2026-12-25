@@ -104,4 +104,3 @@ def analyze(req):
         detail = dict(metric=METRICS[profile], outlook=predict(series(data["history"], target), caps))
     result.update(detail)
     return result
-

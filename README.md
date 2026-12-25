@@ -1,11 +1,15 @@
 # IL LABS / SOVIA
 
+> **해커톤 개발팀 · [공통 ML 시작하기](docs/ML-START.md)**
+> Python 3.11 환경에서 `python -m sovia_ml.demo`로 7개 합성 사례를 실행하세요. [API](docs/ML-API.md) · [비교 결과](docs/ML-EVALUATION.md) · [작업 범위](docs/ML-SCOPE.md)
+> **Hackathon teams** — [Offline examples and integration guide](docs/ML-START.md). Read-only estimates. Check each event’s code reuse rules before integrating.
+
 **AI가 어떤 데이터를 사용하고 무엇을 실행했는지 추적하고, 그 결과가 승인한 내용과 일치하는지 확인하는 AX 플랫폼**
 
 SOVIA is an AX platform concept for overseeing AI agents, coordinating human approvals, and controlling how data moves into and out of each connected agent. It aims to reconcile authorized actions with independently observed outcomes.
 
-> **설계 단계 · 2026-12-24**  
-> 이 저장소는 제품의 공개 설계와 개발 방향을 담고 있습니다. 실행 가능한 서비스와 데이터 게이트웨이는 아직 구현되지 않았습니다.
+> **플랫폼 설계 및 로컬 분석 모듈**
+> 이 브랜치에서는 ML 모듈을 독립 실행할 수 있습니다. 플랫폼 전체와 운영 데이터 게이트웨이는 설계 단계입니다.
 
 [플랫폼 상세 설계](docs/PLATFORM.md) · [Creature 001 — BOA](docs/BOA.md) · [데이터 게이트웨이 계획](docs/DATA-GATEWAY.md) · [개발 순서](docs/ROADMAP.md)
 

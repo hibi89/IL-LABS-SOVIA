@@ -35,4 +35,3 @@ def compare(rows):
 if __name__ == "__main__":
     for arg in sys.argv[1:]:
         print(json.dumps(compare(json.loads(Path(arg).read_bytes())), sort_keys=True))
-

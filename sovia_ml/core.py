@@ -109,4 +109,3 @@ def predict(values, capacities):
                 challenger=dict(model=best, forecast=MODELS[best](values), applied=False),
                 selection_mae=scores, residuals=residuals, anomaly=anomaly(values),
                 scenarios=scenarios)
-

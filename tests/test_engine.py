@@ -154,4 +154,3 @@ class Contract(unittest.TestCase):
             return resp.status, json.loads(resp.read())
         finally:
             conn.close()
-

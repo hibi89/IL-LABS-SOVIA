@@ -1,5 +1,11 @@
 # HANDOFF — IL-LABS-SOVIA
 
+## 2026-12-25 · feature/sovia-ml
+
+이 브랜치는 [팀별 인계](docs/ML-START.md)부터 확인한다. feature/sovia-ml의 커밋을 고정하고 팀별 어댑터는 각 프로젝트에서 개발한다. 공통 사건 ID와 revision을 확인하고 미확인 근거는 유지한다. 사용자 요청은 공통 분석 모듈 및 문서 공개 범위다. 기존 부트스트랩 시점의 기록은 아래에 보존한다.
+
+## 이전 기록
+
 State: P0_BOOTSTRAPPED. Product code: NOT_STARTED. P2: NOT_RUN.
 Request: il-labs-sovia-20261224. Central pinned policy SHA: f371043c4aae1ff48c9484f89463dc0c3848a804.
 Assigned SWUs/REQs: UNASSIGNED. Allowed paths: UNASSIGNED.

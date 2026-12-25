@@ -17,4 +17,3 @@ def cases():
 
 if __name__ == "__main__":
     print(json.dumps(compare(cases()), sort_keys=True))
-
