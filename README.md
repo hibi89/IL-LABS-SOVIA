@@ -15,6 +15,12 @@ SOVIA is an AX platform concept for overseeing AI agents, coordinating human app
 
 [플랫폼 상세 설계](docs/PLATFORM.md) · [Creature 001 — BOA](docs/BOA.md) · [데이터 게이트웨이 계획](docs/DATA-GATEWAY.md) · [개발 순서](docs/ROADMAP.md)
 
+## 중장기 방향
+
+[기업 업무 운영체제 설계](docs/ENTERPRISE-OS.md) · [IL LABS 첫 실험과 인계](docs/IL-LABS-PILOT.md)
+
+대표가 정한 권한과 예산 안에서 AI가 업무 도구를 사용하고, 실제 결과를 원장과 대조하는 것을 목표로 한다. 첫 단계는 합성 주문을 읽고 사람이 확인할 예외를 찾는 일이다.
+
 ## 성공으로 표시된 주문이 원장에도 들어갔을까?
 
 주문이 100개에서 76개로 바뀌었습니다. 자동화는 성공을 알렸고 원장에도 76개가 있습니다. 하지만 그 행이 **같은 거래처의 다른 주문**이라면 담당자는 무엇을 믿어야 할까요?
