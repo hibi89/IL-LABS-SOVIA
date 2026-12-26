@@ -1,4 +1,6 @@
-# IL LABS / SOVIA
+# IL LABS / S0V1A
+
+[S0V1A · 소비아 표기와 철학](docs/BRAND.md) · 전력에서 지능까지
 
 [현행 구성 원칙](docs/ENGINE-SCOPE.md) · [해커톤 구성](https://github.com/hibi89/hackathon-command-center-2026/blob/main/projects/SOVIA.md) · [연구 기준](docs/AUTONOMOUS-RESEARCH.md)
 

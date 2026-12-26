@@ -1,4 +1,6 @@
-# SOVIA 플랫폼 설계
+# S0V1A 플랫폼 설계
+
+[S0V1A · 소비아 표기와 철학](BRAND.md) · 전력에서 지능까지
 
 [홈](../README.md) · [BOA](BOA.md) · [데이터 게이트웨이](DATA-GATEWAY.md)
 
