@@ -2,7 +2,7 @@
 
 [현행 구성 원칙](docs/ENGINE-SCOPE.md) · [해커톤 구성](https://github.com/hibi89/hackathon-command-center-2026/blob/main/projects/SOVIA.md) · [연구 기준](docs/AUTONOMOUS-RESEARCH.md)
 
-BOA가 권한을 관리하고 ORBIT이 실행을 관찰한다. Simulation Lab과 QE로 실패와 회귀를 검증한다. 자체 ML 엔진을 제외한다.
+BOA가 권한을 관리하고 ORBIT이 실행을 관찰한다. Simulation Lab에서 실패와 복구를 재현한다. 자체 ML 분석 엔진과 IL LABS Quality Engine(QE)은 설계·구현·검수·발표 범위에서 제외한다. 일반 회귀 시험과 대회 필수 기술은 유지한다.
 
 **AI가 어떤 데이터를 사용하고 무엇을 실행했는지 추적하고, 그 결과가 승인한 내용과 일치하는지 확인하는 AX 플랫폼**
 

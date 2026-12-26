@@ -1,4 +1,4 @@
-> 2026-12-26 · [현행 구성 원칙](docs/ENGINE-SCOPE.md) 적용. 자체 ML은 제외하고 QE를 독립 실행한다.
+> 2026-12-26 · [현행 구성 원칙](docs/ENGINE-SCOPE.md) 적용. 자체 ML 분석 엔진과 IL LABS Quality Engine(QE)은 설계·구현·검수·발표 범위에서 제외한다. 일반 회귀 시험과 대회 필수 기술은 유지한다.
 
 # STATUS — IL-LABS-SOVIA
 
