@@ -29,6 +29,11 @@ const reasons={
   subgroup_loss:"일부 업무 유형의 오차가 기존 기준보다 커졌어요."
 };
 const errors={
+  receipt_headers:"접수 목록은 검토 기록에서 처리분과 결과시각을 뺀 8개 열만 씁니다.",
+  receipt_scope_required:"대조하려면 검토 기록에도 조직·정책·출처를 포함한 10개 열이 필요해요.",
+  receipt_scope:"두 파일의 조직·정책·출처가 달라요. 같은 업무 범위를 선택하세요.",
+  receipt_empty:"조회 기준보다 먼저 접수된 업무가 두 파일 모두에 없어요.",
+  receipt_mismatch:"두 파일의 기간과 접수 내용을 확인하세요. 빠진 업무는 검토 기록에 복원하고, 결과를 모르면 처리분과 결과시각만 비워 두세요.",
   csv_size:"빈 파일이거나 1 MiB를 넘었어요. 1,048,576바이트 이하의 CSV를 선택하세요.",
   csv_encoding:"UTF-8 또는 CP949로 저장한 CSV가 필요해요.",
   csv_headers:"열 이름이 양식과 달라요. 양식의 10개 열만 사용하거나 조직·정책·출처를 모두 뺀 7개 열을 사용하세요.",
@@ -360,7 +365,8 @@ function explain(r) {
   const bias=distribution.length?'<details><summary>미결이 한쪽에 몰려 있나요?</summary><p class="subnote">접수 후 하루가 지난 모델 예측 '+check.selection.eligible+'건 중 예측 시간이 긴 쪽과 짧은 쪽을 각각 나머지와 비교합니다. 같은 값이 걸리면 함께 포함합니다.</p>'+
     table(["예측 시간","대상","미결","미결률","나머지 미결률"],distribution.map(g=>[g.flag,(g.tail==="high"?"긴 쪽":"짧은 쪽")+(g.flag?" · 주의":""),g.n,g.pending,pct(g.pending/g.n),pct(g.other_pending/g.others)]))+"</details>":"";
   const sensitivity=m.pending&&m.completed?'<p class="subnote">미결 '+m.pending+'건이 완료 건보다 평균 10분 더 걸렸다고 가정하면 전체 평가 평균은 '+fmt(10*m.pending/m.total)+'분 늘어납니다. 실제 미결 시간은 확인되지 않았습니다.</p>':"";
-  $("p-quality").innerHTML=table(["사용 구간","접수일 (한국 시간)","전체","완료","미결"],[
+  const paired=r.receipts?"접수 목록과 "+fmt(r.receipts.matched,0)+"건 일치 · 두 파일에서 함께 빠진 업무는 확인할 수 없어요.":"접수 목록 미대조 · 검토 기록에서 통째로 빠진 업무는 확인할 수 없어요.";
+  $("p-quality").innerHTML='<p class="subnote">'+paired+'</p>'+table(["사용 구간","접수일 (한국 시간)","전체","완료","미결"],[
     [false,"학습",date(r.start,false)+" ~ "+date(r.cuts[0]-1,false),r.train.total,r.train.completed,r.train.total-r.train.completed],
     [false,"선택",date(r.cuts[0],false)+" ~ "+date(r.cuts[1]-1,false),r.development.by_kind.total,r.development.by_kind.completed,r.development.by_kind.pending],
     [false,"평가",date(r.cuts[1],false)+" ~ "+date(r.last,false),m.total,m.completed,m.pending]
@@ -386,6 +392,7 @@ function render(r,sample) {
   current=r;
   const [tag,title,next]=status(r), pass=r.display==="preview";
   $("context").innerHTML='<span class="tag">'+(sample?"합성 예제":labels[r.source])+"</span>"+date(r.start)+" ~ "+date(r.last)+'<span class="sep"></span>'+fmt(r.rows,0)+"건";
+  if(r.receipts)$("context").insertAdjacentHTML("beforeend",'<span class="sep"></span>접수 목록 일치');
   $("evalRange").textContent="평가 기간  "+date(r.cuts[1])+" ~ "+date(r.last);
   document.querySelector(".forecast").classList.toggle("blocked",!pass);
   $("state").innerHTML=icon(pass?"check":"alert")+tag;
@@ -473,9 +480,15 @@ function from64(data) {
 }
 function filesDialog() {
   openDialog("검토 기록 가져오기",'<p>한 조직·한 정책의 기록 <b>240~4,096건</b>을 준비하세요. 240건 미만이면 기록 상태만 확인해요. 고객명과 연락처 대신 별칭만 쓰세요.</p>'+
-    '<div class="drop" id="drop"><svg class="ico"><use href="#i-file"/></svg><strong>CSV 파일을 여기에 놓으세요</strong><span class="tiny">최대 1 MiB · UTF-8 또는 CP949</span>'+
+    '<details id="ledgerConfig"><summary>접수 목록도 대조하기 (선택)</summary>'+
+    '<p class="subnote">따로 보관한 접수 목록을 먼저 선택하세요. 검토 기록에서 빠진 업무가 있으면 예측을 멈춰요. 한 파일을 복사해 만든 목록으로는 누락을 알 수 없어요.</p>'+
+    '<p class="tiny">접수 목록은 처리분과 결과시각을 뺀 8열, 검토 기록은 10열입니다.</p>'+
+    '<input type="file" id="ledgerInput" accept=".csv,text/csv" hidden>'+
+    '<div class="row"><button id="addLedger">접수 목록 선택</button><button id="blankLedger" class="link">빈 양식</button><button id="demoLedger" class="link">예제 목록</button></div></details>'+
+    '<div id="ledgerBanner" hidden><span id="ledgerNote" role="status"></span><button class="link" id="removeLedger">대조 끄기</button></div>'+
+    '<div class="drop" id="drop"><svg class="ico"><use href="#i-file"/></svg><strong id="dropLabel">검토 기록 CSV를 여기에 놓으세요</strong><span class="tiny">최대 1 MiB · UTF-8 또는 CP949</span>'+
     '<input type="file" id="input" accept=".csv,text/csv" hidden><button class="primary" id="browse">파일 선택</button></div>'+
-    '<div class="row"><button class="link" id="blank">'+icon("save")+'빈 양식</button><button class="link" id="filled">'+icon("save")+'예제 CSV 600건</button></div>'+
+    '<div class="row"><button class="link" id="blank">'+icon("save")+'빈 양식</button><button class="link" id="filled">'+icon("save")+'검토 기록 예제</button></div>'+
     '<details><summary>열 작성 방법</summary><ul><li>조직·정책·사건번호는 영문, 숫자, 밑줄, 붙임표만 사용합니다. 출처는 모의 또는 실측입니다.</li>'+
     '<li>각 사건번호는 한 번만 쓰세요. 접수일시와 결과시각은 2026-01-02 14:30 형식입니다. 시간대가 없으면 한국 시간으로 읽습니다.</li>'+
     '<li>업무유형은 한글이나 영문 별칭입니다. 항목수와 예외수는 접수 시점의 정수, 처리분은 실제 작업한 정수 분입니다.</li>'+
@@ -486,6 +499,26 @@ function filesDialog() {
     (current?'<button id="previous">현재 결과의 경계 두 개 채우기</button>':"")+
     '</details><p class="line tiny">'+icon("lock")+' 브라우저 메모리에서 계산합니다. 외부로 보내지 않습니다.</p>');
   $("blank").onclick=()=>download("검토기록-양식.csv","text/csv;charset=utf-8","\uFEFF조직,정책,출처,사건번호,접수일시,업무유형,항목수,예외수,처리분,결과시각\r\n");
+  $("addLedger").onclick=()=>$("ledgerInput").click();
+  $("blankLedger").onclick=()=>download("접수목록-양식.csv","text/csv;charset=utf-8","\uFEFF조직,정책,출처,사건번호,접수일시,업무유형,항목수,예외수\r\n");
+  $("demoLedger").onclick=()=>download("접수목록-합성예제.csv","text/csv",from64(RECEIPT_SAMPLE));
+  $("ledgerInput").onchange=()=>{
+    if(!$("ledgerInput").files.length)return;
+    $("ledgerNote").textContent="접수 목록 선택됨 · 이제 검토 기록을 넣으세요.";
+    $("addLedger").textContent="목록 바꾸기";
+    $("ledgerBanner").hidden=false;
+    $("ledgerConfig").open=false;
+    $("dropLabel").textContent="대조할 검토 기록을 여기에 놓으세요";
+    $("browse").focus();
+  };
+  $("removeLedger").onclick=()=>{
+    $("ledgerInput").value="";
+    $("ledgerConfig").open=false;
+    $("ledgerBanner").hidden=true;
+    $("addLedger").textContent="접수 목록 선택";
+    $("dropLabel").textContent="검토 기록 CSV를 여기에 놓으세요";
+    $("browse").focus();
+  };
   $("filled").onclick=()=>download("검토기록-합성예제.csv","text/csv",from64(PRACTICE[$("scenario").value==="own"?"linear":$("scenario").value]));
   if($("previous")) $("previous").onclick=()=>{
     $("trainCut").value=localDate(current.cuts[0]);$("testCut").value=localDate(current.cuts[1]);
@@ -512,7 +545,7 @@ function clearRun() {
   for(const k of ["estimate","meaning","activePlan","p-summary","p-models","p-quality","comparison","chart","tip","evalRange","chartCaption","notice","action","diagnosis","cause","state","gain"]) $(k).replaceChildren();
   return runId;
 }
-function fail(code,quality=null) {
+function fail(code,quality=null,pair=null,where=null,sample=false) {
   clearTimeout(timer);
   if($("dialog").open)$("dialog").close();
   if(worker)worker.terminate();
@@ -528,33 +561,59 @@ function fail(code,quality=null) {
       '<p>업무 유형 '+q.types+'개 · 접수 시각 '+q.distinct_times+'개 · 입력 누락 '+q.missing_inputs+'건</p>'+
       '<p class="tiny">조회 기준 이후 제외 '+q.excluded_future+'건 · 같은 접수 시각은 한 구간에서 평가해요.</p>';
   }
-  const [key,line]=String(code).split(":");
+  const receipt=String(code).startsWith("ledger/");
+  if(pair && code==="receipt_mismatch"){
+    $("context").textContent=(sample?"합성 예제 · ":"")+"접수 목록 대조 · 예측 미실행";
+    $("problemTitle").textContent="두 파일의 접수 내용이 달라요";
+    $("diagnosis").hidden=false;
+    const labels={missing:"검토 기록에 빠짐",extra:"검토 기록에만 있음",changed:"접수 정보가 다름"};
+    const rows=Object.entries(labels).filter(([k])=>pair[k]).map(([k,name])=>{
+      const hints=(where?.[k]??[]).filter(Number.isSafeInteger);
+      return "<p><b>"+name+" "+fmt(pair[k],0)+"건</b>"+
+        (hints.length?" · "+(k==="extra"?"검토 기록":"접수 목록")+" "+hints.join(", ")+"행"+(pair[k]>hints.length?" 등":""):"")+"</p>";
+    });
+    $("diagnosis").innerHTML="<strong>접수 "+fmt(pair.expected,0)+"건 중 "+fmt(pair.matched,0)+"건 일치</strong>"+rows.join("")+
+      '<p class="tiny">조회 기준 '+stamp(pair.as_of)+' 이전 · 파일 첫 줄이 1행입니다.</p>';
+  }else if(quality?.receipts){
+    $("diagnosis").insertAdjacentHTML("beforeend","<p>접수 목록과 "+fmt(quality.receipts.matched,0)+"건 일치</p>");
+  }
+  const [key,line]=String(code).replace(/^ledger\//,"").split(":");
   const row=line&&/^\d+$/.test(line)?line+"행 · ":"";
-  $("cause").textContent=row+(Object.hasOwn(errors,key)?errors[key]:errors.worker);
+  $("cause").textContent=(receipt?"접수 목록 · ":"")+row+(Object.hasOwn(errors,key)?errors[key]:errors.worker);
   $("save").disabled=true;
 }
 async function importFile(files) {
-  const file=files[0], n=files.length;
+  const file=files[0], n=files.length, ledger=$("ledgerInput").files[0];
+  if($("ledgerConfig").open && !ledger){
+    $("ledgerNote").textContent="먼저 접수 목록을 선택하거나 대조를 꺼 주세요.";
+    $("ledgerBanner").hidden=false;
+    $("input").value="";
+    $("addLedger").focus();
+    return;
+  }
   const settings=["trainCut","testCut","asOf"].map(k=>$(k).value);
   const invalid=["trainCut","testCut","asOf"].some(k=>!$(k).validity.valid);
   $("dialog").close();
+  $("dialogBody").replaceChildren();
   $("scenario").value="own";
   const id=clearRun();
   if (invalid) return fail("invalid_time");
   if (n!==1 || !file || !/\.csv$/i.test(file.name)) return fail("invalid_csv");
   if (!file.size || file.size>1048576) return fail("csv_size");
   try {
-    const raw=await file.arrayBuffer();
-    if(id===runId) run(raw,id,false,settings);
+    if(ledger && !/\.csv$/i.test(ledger.name))return fail("ledger/invalid_csv");
+    if(ledger && (!ledger.size||ledger.size>1048576))return fail("ledger/csv_size");
+    const [raw,receipts]=await Promise.all([file.arrayBuffer(),ledger?ledger.arrayBuffer():null]);
+    if(id===runId) run(raw,id,false,settings,receipts);
   } catch {if(id===runId) fail("read");}
 }
 function sampleRun(mode) {
   if(!Object.hasOwn(PRACTICE,mode))return;
   $("scenario").value=mode;
   const id=clearRun();
-  run(from64(PRACTICE[mode]).buffer,id,true,["","",""]);
+  run(from64(PRACTICE[mode]).buffer,id,true,["","",""],mode==="gapped"?from64(RECEIPT_SAMPLE).buffer:null);
 }
-function run(raw,id,sample,settings) {
+function run(raw,id,sample,settings,receipts=null) {
   let url;
   try {
     url=URL.createObjectURL(new Blob([$("workerCode").textContent],{type:"text/javascript"}));
@@ -566,11 +625,11 @@ function run(raw,id,sample,settings) {
       clearTimeout(timer);
       planOptions=e.data.options||[];
       if(!planOptions.length){worker.terminate();worker=null;}
-      if(e.data.error) return fail(e.data.error,e.data.quality);
+      if(e.data.error) return fail(e.data.error,e.data.quality,e.data.receipts,e.data.where,sample);
       try {render(e.data.report,sample);} catch {fail("worker");}
     };
     worker.onerror=()=>{if(id===runId)fail("worker");};
-    worker.postMessage({raw,settings,asOf:sample?PRACTICE_END:Math.floor(Date.now()/1000)},[raw]);
+    worker.postMessage({raw,receipts,settings,asOf:sample?PRACTICE_END:Math.floor(Date.now()/1000)},receipts?[raw,receipts]:[raw]);
     timer=setTimeout(()=>{if(id===runId) fail("timeout");},30000);
   } catch {fail("worker");}
   finally {if(url) URL.revokeObjectURL(url);}

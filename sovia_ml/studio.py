@@ -5,7 +5,7 @@ from math import isfinite
 
 from .core import check, count
 from .operations import Advisor, SCOPE, MAX_TIME, available
-from .intake import csv_rows
+from .intake import verified_rows
 from .forest import MedianForest
 from .planning import Planner
 from .feedback import Point, monitor, interval, safeguards
@@ -154,8 +154,8 @@ def segments(rows, points, cutoff):
     return sorted(out,key=lambda r:(not r["worse"],-r["total"],r["kind"]))
 
 
-def session(raw, as_of, cuts=None):
-    rows,declared = csv_rows(raw)
+def session(raw, as_of, cuts=None, *, receipts=None):
+    rows,declared,match = verified_rows(raw,as_of,receipts)
     (start,test),train,dev,final = partition(rows,as_of,cuts)
     scope = {k:train[0][k] for k in SCOPE}
     models = ReviewModels(train,scope,start)
@@ -196,7 +196,7 @@ def session(raw, as_of, cuts=None):
     actuals = [r["outcome"] for r in train+dev+final
                if r["available_at"] is not None and r["available_at"] < as_of]
     history = dict(complete=len(actuals),mean=fmean(actuals) if actuals else None)
-    report = dict(history=history,schema="il.review/1",version="1.1.0",source=scope["source"] if declared else "unspecified",
+    report = dict(history=history,schema="il.review/1",version="1.2.0",source=scope["source"] if declared else "unspecified",
                 as_of=as_of,start=train[0]["at"],last=final[-1]["at"],cuts=[start,test],
                 rows=len(train)+len(dev)+len(final),excluded_future=len(rows)-len(train)-len(dev)-len(final),
                 train=dict(total=len(train),completed=models.complete,fit=models.lad.n,reason=fit_status),
@@ -205,8 +205,10 @@ def session(raw, as_of, cuts=None):
                 timeline=timeline(points,as_of),segments=kinds,advisory_only=True,
                 deployment="hold",independent_review="NOT_RUN",net_benefit=None)
 
+    if match is not None:
+        report["receipts"]=match
     return report, Planner(report,models,train,final,points)
 
 
-def analyze_csv(raw, as_of, cuts=None):
-    return session(raw,as_of,cuts)[0]
+def analyze_csv(raw, as_of, cuts=None, *, receipts=None):
+    return session(raw,as_of,cuts,receipts=receipts)[0]

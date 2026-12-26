@@ -46,7 +46,7 @@ function number(s) {
   requireThat(+s<=1000000,"invalid_integer");
   return +s;
 }
-function read(raw) {
+function read(raw,receipt=false) {
   requireThat(raw.byteLength && raw.byteLength<=LIMIT,"csv_size");
   let text;
   try { text=new TextDecoder("utf-8",{fatal:true}).decode(raw); }
@@ -55,14 +55,14 @@ function read(raw) {
     catch { throw new Error("csv_encoding"); }
   }
   requireThat(!text.includes("\0"),"invalid_csv");
-  const rows=[], used=new Set(), kinds=new Map();
+  const rows=[], used=new Set(), kinds=new Map(), locations=new Map();
   let header=null,declared=false,scope=null;
   function accept(cells,line) {
     if (!header) {
       header=cells.map(c=>korean.includes(c)?headers[korean.indexOf(c)]:c);
       declared=header.includes("org");
-      const allowed=declared?headers:headers.slice(3);
-      requireThat(allowed.length===header.length && allowed.every(k=>header.includes(k)),"csv_headers");
+      const allowed=receipt?headers.slice(0,8):declared?headers:headers.slice(3);
+      requireThat(allowed.length===header.length && allowed.every(k=>header.includes(k)),receipt?"receipt_headers":"csv_headers");
       return;
     }
     requireThat(rows.length<4096,"csv_too_many");
@@ -78,6 +78,7 @@ function read(raw) {
       requireThat(alias(r.group),"invalid_label");
       requireThat(!used.has(r.group),"repeated_group");
       used.add(r.group);
+      locations.set(r.group,line);
       requireThat(/^[A-Za-z0-9가-힣_-]{1,32}$/.test(r.kind),"invalid_kind");
       const at=time(r.at), actual=number(r.outcome), available=r.available_at?time(r.available_at):null;
       requireThat((actual===null)===(available===null),"unpaired_truth");
@@ -118,7 +119,46 @@ function read(raw) {
     if (!kinds.has(r.kind)) kinds.set(r.kind,"k"+String(kinds.size+1).padStart(3,"0"));
     r.kind=kinds.get(r.kind);
   }
-  return {rows,source:declared?scope.source:"unspecified",aliases:Object.fromEntries([...kinds].map(([k,v])=>[v,k]))};
+  return {rows,scope,locations,source:declared?scope.source:"unspecified",aliases:Object.fromEntries([...kinds].map(([k,v])=>[v,k]))};
+}
+
+function verified(raw,as_of,receipts){
+  const data=read(raw);
+  if(receipts==null)return data;
+  requireThat(Number.isInteger(as_of)&&as_of>=1&&as_of<=MAX,"invalid_integer");
+  requireThat(data.source!=="unspecified","receipt_scope_required");
+  let expected;
+  try {expected=read(receipts,true);}
+  catch(error){throw new Error("ledger/"+error.message);}
+  requireThat(["org","policy","source"].every(k=>data.scope[k]===expected.scope[k]),"receipt_scope");
+  const index=src=>new Map(src.rows.filter(r=>r.at<as_of).map(r=>[r.group,r]));
+  const a=index(expected),b=index(data);
+  requireThat(a.size||b.size,"receipt_empty");
+  let matched=0,changed=0;
+  const where={missing:[],extra:[],changed:[]};
+  for(const [key,x] of a) {
+    const y=b.get(key);
+    if(!y){where.missing.push(expected.locations.get(key));continue;}
+    if(expected.aliases[x.kind]!==data.aliases[y.kind] ||
+       x.at!==y.at || x.lines!==y.lines || x.exceptions!==y.exceptions){
+      changed++;
+      where.changed.push(expected.locations.get(key));
+    }
+    else matched++;
+  }
+  const missing=a.size-matched-changed,extra=b.size-matched-changed;
+  const summary={status:missing+extra+changed?"mismatch":"matched",as_of,expected:a.size,
+    received:b.size,matched,missing,extra,changed};
+  if(summary.status!=="matched"){
+    const error=new Error("receipt_mismatch");
+    error.receipts=summary;
+    for(const key of b.keys()) if(!a.has(key))where.extra.push(data.locations.get(key));
+    for(const k of Object.keys(where))where[k]=where[k].sort(byNumber).slice(0,5);
+    error.where=where;
+    throw error;
+  }
+  data.match=summary;
+  return data;
 }
 
 // Fixed simulation streams match the Python build's sampling draws.
@@ -435,19 +475,19 @@ function planner(r,model,train,final,points,aliases) {
   }
   return {estimate,options,batch};
 }
-function readiness(raw,as_of) {
-  const {rows,source}=read(raw);
+function readiness(raw,as_of,receipts=null) {
+  const {rows,source,match}=verified(raw,as_of,receipts);
   const seen=rows.filter(r=>r.at<as_of);
   const completed=seen.filter(r=>known(r,as_of)).length;
-  return {schema:"il.readiness/1",as_of,source,rows:seen.length,excluded_future:rows.length-seen.length,
+  return {...(match?{receipts:match}:{}),schema:"il.readiness/1",as_of,source,rows:seen.length,excluded_future:rows.length-seen.length,
     completed,pending:seen.length-completed,
     missing_inputs:seen.filter(r=>r.lines===null||r.exceptions===null).length,
     types:new Set(seen.map(r=>r.kind)).size,distinct_times:new Set(seen.map(r=>r.at)).size,
     needed:Math.max(0,240-seen.length),deployment:"hold"};
 }
-function analyze(raw,as_of,cuts=null) {
+function analyze(raw,as_of,cuts=null,receipts=null) {
   activePlan=null;
-  const {rows,source,aliases}=read(raw);
+  const {rows,source,aliases,match}=verified(raw,as_of,receipts);
   const valid=t=>Number.isInteger(t)&&t>0&&t<=MAX;
   requireThat(valid(as_of),"invalid_integer");
   const visible=rows.filter(r=>r.at<as_of), n=visible.length;
@@ -488,10 +528,11 @@ function analyze(raw,as_of,cuts=null) {
   }
   const actuals=visible.filter(row=>known(row,as_of)).map(row=>row.actual);
   const history={complete:actuals.length,mean:mean(actuals)};
-  const report={history,schema:"il.review/1",version:"1.1.0",source,as_of,start:train[0].at,last:final.at(-1).at,
+  const report={history,schema:"il.review/1",version:"1.2.0",source,as_of,start:train[0].at,last:final.at(-1).at,
     cuts,rows:n,excluded_future:rows.length-n,train:model.train,development,evaluation,chosen,
     comparisons,feedback,safeguards:guards,issues,display:issues.length?"hold":"preview",timeline:timeline(points,as_of),
     segments:kinds,advisory_only:true,deployment:"hold",independent_review:"NOT_RUN",net_benefit:null};
+  if(match) report.receipts=match;
   activePlan=planner(report,model,train,final,points,aliases);
   return report;
 }

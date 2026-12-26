@@ -15,14 +15,14 @@ self.onmessage=({data})=>{
     const cuts=a?[ReviewEngine.time(a),ReviewEngine.time(b)]:null;
     const when=t?ReviewEngine.time(t):data.asOf;
     let report;
-    try {report=ReviewEngine.analyze(data.raw,when,cuts);}
+    try {report=ReviewEngine.analyze(data.raw,when,cuts,data.receipts);}
     catch (error) {
       if(!["need_240","split_too_small","invalid_cuts"].includes(error.message))throw error;
-      self.postMessage({error:error.message,quality:ReviewEngine.readiness(data.raw,when)});
+      self.postMessage({error:error.message,quality:ReviewEngine.readiness(data.raw,when,data.receipts)});
       return;
     }
     self.postMessage({report,options:ReviewEngine.options()});
   } catch (e) {
-    self.postMessage({error:e.message});
+    self.postMessage({error:e.message,receipts:e.receipts,where:e.where});
   }
 };

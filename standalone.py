@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 import sys
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 MODULES = ("__init__", "__main__", "core", "adapters", "models", "operations",
            "intake", "feedback", "studio", "planning", "forest", "practice", "review_cli")
 ENTRY = """import sys

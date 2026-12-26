@@ -8,6 +8,7 @@ from subprocess import Popen, PIPE
 import sys
 
 from sovia_ml import Invalid
+from sovia_ml.intake import ReceiptMismatch
 from sovia_ml.practice import example, MODES, END
 from sovia_ml.studio import session
 
@@ -37,17 +38,21 @@ def compare(inputs):
     script=Path(__file__).resolve().parents[1]/"web"/"parity.js"
     with Popen(["node",str(script)],stdin=PIPE,stdout=PIPE,text=True,encoding="utf8") as node:
         plans=[[k,x,y,17] for k in ["k001","k002","k003"] for x,y in [(0,0),(2,5),(15,2),(25,3),(900,0)]]
-        for label,data,now,cuts in inputs:
+        for label,data,now,cuts,*pair in inputs:
+            ledger=pair[0] if pair else None
+            second=base64.b64encode(ledger).decode("ascii") if ledger is not None else None
             encoded=base64.b64encode(data).decode("ascii")
-            node.stdin.write(json.dumps([seeds,encoded,now,cuts,plans])+"\n")
+            node.stdin.write(json.dumps([seeds,encoded,now,cuts,plans,second])+"\n")
             node.stdin.flush()
             seeds=None
             browser=json.loads(node.stdout.readline())
             try:
-                py,planner=session(data,now,cuts)
+                py,planner=session(data,now,cuts,receipts=ledger)
                 py["probes"]=[planner.estimate(*v) for v in plans]
                 rows=[dict(zip(("kind","lines","exceptions","quantity"),v)) for v in plans]
                 py["batches"]=[planner.batch([rows[2],rows[7]]),planner.batch(rows)]
+            except ReceiptMismatch as ex:
+                py={"error":str(ex),"receipts":ex.summary}
             except Invalid as ex:
                 py={"error":str(ex)}
             diff=list(differences(py,browser))

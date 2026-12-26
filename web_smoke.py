@@ -5,12 +5,14 @@ from playwright.sync_api import sync_playwright
 from sovia_ml.practice import example,END
 from sovia_ml.studio import analyze_csv
 from benchmarks.parity import differences
+from benchmarks.receipts import sample as omitted
 from benchmarks.censoring import sample as masked_sample
 
 
 def check(file,shots=None):
     with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
-        browser=p.chromium.launch(headless=True)
+        print("Starting offline Chromium",flush=True)
+        browser=p.chromium.launch(headless=True,timeout=60000)
         page=browser.new_context(viewport={"width":1366,"height":900},offline=True,accept_downloads=True).new_page()
         page.set_default_timeout(18000)
         errors=[]
@@ -29,8 +31,13 @@ def check(file,shots=None):
             q("scenario").select_option(name)
             done()
             assert q("report").is_visible(),errors
-        def put(raw,custom=None):
+        def put(raw,custom=None,ledger=None):
             q("upload").click()
+            if ledger is not None:
+                q("ledgerConfig").locator("summary").click()
+                q("ledgerInput").set_input_files(dict(name="private-receipts.csv",mimeType="text/csv",buffer=ledger))
+                assert q("ledgerBanner").is_visible()
+                assert "private-receipts" not in q("dialog").inner_text()
             if custom:
                 q("customCuts").locator("summary").click()
                 for k,v in custom.items():
@@ -43,11 +50,13 @@ def check(file,shots=None):
             path=Path(folder)/item.value.suggested_filename
             item.value.save_as(path)
             return path
-        page.goto(file.resolve().as_uri(),wait_until="domcontentloaded",timeout=45000)
+        print("Opening local file",flush=True)
+        page.goto(file.resolve().as_uri(),wait_until="domcontentloaded",timeout=60000)
         done()
         assert q("report").is_visible(),errors
         assert "참고 가능" in q("state").inner_text()
         assert "관측 평균" in q("meaning").inner_text()
+        print("Initial view ready",flush=True)
         shot("initial")
         start=q("estimate").inner_text()
         q("count").fill("200")
@@ -123,6 +132,49 @@ def check(file,shots=None):
         assert sample.read_bytes()==example()
         assert blank.read_bytes().splitlines()[0]==example().splitlines()[0]
         q("close").click()
+        q("scenario").select_option("gapped")
+        done()
+        assert q("problem").is_visible() and "18건" in q("diagnosis").text_content()
+        assert "582건 일치" in q("diagnosis").text_content() and q("save").is_disabled()
+        assert "합성 예제" in q("context").text_content()
+        print("Receipt mismatch detected",flush=True)
+        shot("omission")
+        q("upload").click()
+        q("ledgerConfig").locator("summary").click()
+        shot("receipts")
+        form=take("blankLedger").read_bytes()
+        ledger=take("demoLedger").read_bytes()
+        assert form.splitlines()[0]==ledger.splitlines()[0]
+        data,expected_ledger,_=omitted(5500,"high")
+        assert ledger==expected_ledger and len(ledger.splitlines())==601
+        q("input").set_input_files(dict(name="a.csv",mimeType="text/csv",buffer=example()))
+        assert q("dialog").is_visible() and q("ledgerBanner").is_visible()
+        q("removeLedger").click()
+        assert q("ledgerBanner").is_hidden()
+        q("close").click()
+        put(example(),ledger=ledger)
+        assert "접수 목록 일치" in q("context").text_content()
+        q("b-quality").click()
+        assert "600건 일치" in q("p-quality").text_content()
+        print("Matched ledger",flush=True)
+        shot("matched")
+        q("save").click()
+        receipt_report=take("reportFile").read_bytes()
+        assert "600건 일치" in receipt_report.decode("utf8")
+        assert all(v not in receipt_report for v in (b"private-receipts",b"r0001",b"demo,p1",b"RECEIPT_SAMPLE"))
+        q("save").click()
+        assert json.loads(take("numbers").read_bytes())["receipts"]["matched"]==600
+        put(data,ledger=ledger)
+        assert "18건" in q("diagnosis").text_content() and "행" in q("diagnosis").text_content()
+        assert q("estimate").text_content()=="" and q("save").is_disabled()
+        put(example(),ledger=ledger.replace(b"r0001",b"OTHER_CODE"))
+        assert "접수 목록 3행" in q("diagnosis").text_content()
+        assert "검토 기록 3행" in q("diagnosis").text_content()
+        assert "OTHER_CODE" not in page.locator("body").inner_text()
+        put(example(),ledger=example())
+        assert "접수 목록" in q("cause").text_content() and "8개" in q("cause").text_content()
+        put(example(),ledger=ledger.replace(b"demo,p1",b"demo,p2"))
+        assert "조직" in q("cause").text_content() and q("save").is_disabled()
         raw=example("nonlinear").replace(b"demo",b"HIDDEN_ALIAS")
         put(raw,{"asOf":"2026-01-27T09:00","trainCut":"2026-01-13T21:00","testCut":"2026-01-18T21:00"})
         assert q("report").is_visible(),q("cause").text_content()
@@ -169,6 +221,8 @@ def check(file,shots=None):
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(w,target)
             if w in (320,390):
                 q("upload").click()
+                assert q("dialog").evaluate("el=>el.scrollWidth<=el.clientWidth"),w
+                q("ledgerConfig").locator("summary").click()
                 assert q("dialog").evaluate("el=>el.scrollWidth<=el.clientWidth"),w
                 shot(f"mobile{w}")
                 q("close").click()

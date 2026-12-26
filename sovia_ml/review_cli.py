@@ -6,7 +6,7 @@ import sys
 from time import time
 
 from .core import Invalid, check
-from .intake import timestamp, LIMIT, readiness
+from .intake import timestamp, LIMIT, readiness, ReceiptMismatch
 from .studio import session
 from .practice import MODES, example, END
 
@@ -17,6 +17,7 @@ def main(args=None):
     source.add_argument("--csv",metavar="PATH")
     source.add_argument("--example",choices=MODES)
     parser.add_argument("--as-of",help="Exclusive end in UTC seconds or ISO timestamp, naive input means KST")
+    parser.add_argument("--receipts",metavar="EXPECTED.csv",help="Match an independent eight-column intake list before estimating")
     parser.add_argument("--cuts",nargs=2,metavar=("SELECT_FROM","EVALUATE_FROM"))
     scenario=parser.add_mutually_exclusive_group()
     scenario.add_argument("--check",action="store_true")
@@ -32,12 +33,17 @@ def main(args=None):
             with Path(a.csv).open("rb") as stream:
                 raw=stream.read(LIMIT+1)
         end = timestamp(a.as_of) if a.as_of else END if a.example else int(time())
+        receipts=None
+        if a.receipts is not None:
+            check(a.csv is not None and a.receipts!="-","receipt_source")
+            with Path(a.receipts).open("rb") as stream:
+                receipts=stream.read(LIMIT+1)
         if a.check:
             check(not a.cuts,"invalid_cuts")
-            print(json.dumps(readiness(raw,end),indent=2))
+            print(json.dumps(readiness(raw,end,receipts=receipts),indent=2))
             return 0
         cuts = tuple(map(timestamp,a.cuts)) if a.cuts else None
-        r,planner=session(raw,end,cuts)
+        r,planner=session(raw,end,cuts,receipts=receipts)
         if a.batch:
             from .__main__ import unique
             with Path(a.batch).open("rb") as stream:
@@ -50,6 +56,9 @@ def main(args=None):
             r["scenario"]=planner.estimate(a.plan[0],*map(int,a.plan[1:]))
         print(json.dumps(r,allow_nan=False,indent=2))
         return 0
+    except ReceiptMismatch as exc:
+        print(json.dumps({"error":str(exc),"receipts":exc.summary,"deployment":"hold"}))
+        return 2
     except (OSError,ValueError,RecursionError) as e:
         print(json.dumps({"error":str(e) if isinstance(e,Invalid) else "unreadable_input",
                           "deployment":"hold"}))

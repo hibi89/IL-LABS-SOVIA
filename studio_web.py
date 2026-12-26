@@ -5,6 +5,7 @@ import json
 import sys
 
 from benchmarks.parity import streams
+from benchmarks.receipts import sample as paired_example
 from sovia_ml.practice import MODES, END, example
 
 
@@ -13,7 +14,10 @@ def build(path):
     def read(file):
         return (root/file).read_text(encoding="utf8")
     data={k:base64.b64encode(example(k)).decode("ascii") for k in MODES}
+    fewer,receipts,_=paired_example(5500,"high")
+    data["gapped"]=base64.b64encode(fewer).decode("ascii")
     fixtures="const PRACTICE="+json.dumps(data)+"; const PRACTICE_END="+str(END)+";"
+    fixtures+=" const RECEIPT_SAMPLE="+json.dumps(base64.b64encode(receipts).decode("ascii"))+";"
     code="const REVIEW_SEEDS="+json.dumps(streams())+";\n"+read("engine.js")+"\n"+read("worker.js")
     html=read("index.html")
     for marker,content in (("STYLE",read("style.css")),("WORKER",code),

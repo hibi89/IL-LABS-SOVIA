@@ -1,6 +1,16 @@
 # HANDOFF — IL-LABS-SOVIA
 
-**[검토 시간 분석 1.1 실행 파일](examples/IL-LABS-ML-1.1.html)** · [사용법](docs/ML-STUDIO.md) · [검증 결과](docs/ML-STUDIO-EVIDENCE.md) · [예측과 확정 결과 대조](docs/ML-FEEDBACK.md)
+**[검토 시간 분석 1.2 실행 파일](examples/IL-LABS-ML-1.2.html)** · [사용법](docs/ML-STUDIO.md) · [접수 대조 실험](docs/ML-RECEIPTS.md) · [모델 검증](docs/ML-STUDIO-EVIDENCE.md) · [SOVIA 이력 대조](docs/ML-FEEDBACK.md)
+
+### ML20 보완 · 2026-12-26 UTC
+
+독립 실행판 1.2.0의 로컬 소스는 feature/review-studio의 a276e2251e5909668865c786d5a296fda76e3620이다. 작업 브랜치 feature/sovia-ml의 이전 판본 d2c146a685006692642eba23b8d9631f9e0fd4af와 1.1 HTML을 보존했다. 새 HTML의 SHA-256은 `50c5c1fccdf27df569499ac87413951cce17d081b7ab5b955405a4dc1c9b4ae9`다.
+
+- [접수 목록 시험](docs/ML-RECEIPTS.md)과 [명령줄 예](docs/ML-STUDIO.md)에서 대조를 재현한다. 8열과 10열을 별도 파일로 대조해 사건 누락·추가·내용 차이가 있으면 학습 전에 중지한다. 제출한 파일 두 개에서 똑같이 빠진 업무는 구분하지 못한다.
+- 교환 계약은 기존 ops-1을 유지한다. 접수 대조 요약은 로컬 파일 상태이며 QE가 제공하는 별도 검증의 대용으로 쓰지 않는다. 실측, 공동 검토와 운영 도입은 NOT_RUN이다.
+- 다음 검토는 보통 구성의 100건 묶음 중 근접한 학습 사례 부족으로 표시하지 못한 경우다. 기존 결과 29/40을 기준으로 잡고, 추가 표본에서 확인하기 전에는 범위를 넓히지 않는다.
+
+### 이전 기록 · 1.1
 
 ML15–20 · 2026-12-26 UTC. 작업 브랜치는 feature/sovia-ml, 기준 main은 32bc245cf5ff81a951504eca2dd2994ac44f0502이다. 독립 소스는 별도 로컬 저장소 feature/review-studio의 3fa7a79118f6132aeb9b7f22682c076afe714284이다. 이 작업 브랜치에는 검증한 소스의 호환 사본과 단일 HTML을 둔다. 독립판의 실행에는 플랫폼 저장소가 필요 없다.
 

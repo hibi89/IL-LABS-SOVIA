@@ -134,6 +134,13 @@ dialog li{margin:10px 0}
 dialog ol,dialog ul{padding-left:22px}
 dialog .line{border-top:1px solid var(--line);padding-top:15px;margin-top:17px}
 .drop{display:flex;align-items:center;justify-content:center;flex-direction:column;border:1.5px dashed #86a9fa;border-radius:13px;padding:22px 12px;margin:14px 0 10px;background:#f5f9ff;text-align:center}
+#ledgerConfig{border-block:1px solid var(--line);margin:14px 0;padding:12px 0}
+#ledgerConfig .row{margin-top:12px;gap:10px;justify-content:flex-start}
+#ledgerConfig .tiny{margin-top:4px;line-height:1.55}
+#ledgerBanner{margin:12px 0;background:var(--soft);padding:10px 14px;border-radius:10px;line-height:1.5}
+#ledgerBanner:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#ledgerNote{color:#214a90;font-weight:650;font-size:13px}
+#diagnosis p{overflow-wrap:anywhere}
 .drop.active{background:#dceaff}
 .drop>.ico{width:32px;height:32px;color:var(--blue);stroke-width:1.5;margin-bottom:10px}
 .drop button{margin:14px 0 0}
