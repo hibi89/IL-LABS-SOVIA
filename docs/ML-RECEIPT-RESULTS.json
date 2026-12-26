@@ -1,0 +1,42 @@
+{
+  "both": {
+    "compared_shown": 60,
+    "counts": {
+      "matched": 60
+    },
+    "mean_difference": -1.1618,
+    "n": 60,
+    "previous_shown": 60,
+    "start": 23100
+  },
+  "clean": {
+    "compared_shown": 60,
+    "counts": {
+      "matched": 60
+    },
+    "mean_difference": 0.0,
+    "n": 60,
+    "previous_shown": 60,
+    "start": 23100
+  },
+  "high": {
+    "compared_shown": 0,
+    "counts": {
+      "mismatch": 60
+    },
+    "mean_difference": -1.1618,
+    "n": 60,
+    "previous_shown": 60,
+    "start": 23100
+  },
+  "random": {
+    "compared_shown": 0,
+    "counts": {
+      "mismatch": 60
+    },
+    "mean_difference": -0.0147,
+    "n": 60,
+    "previous_shown": 60,
+    "start": 23100
+  }
+}

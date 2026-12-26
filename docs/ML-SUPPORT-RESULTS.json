@@ -1,0 +1,161 @@
+{
+  "held": {
+    "delay": 0,
+    "missing": 0,
+    "noise": 0
+  },
+  "linear": {
+    "changed": {
+      "added_vs_kind": null,
+      "after": 160,
+      "all": {
+        "base": 534.3,
+        "loss": 17.8527
+      },
+      "before": 160,
+      "new": {
+        "base": null,
+        "loss": null
+      },
+      "vs_kind": {
+        "gain": 516.4473,
+        "interval": [
+          508.3593,
+          524.3715
+        ]
+      }
+    },
+    "gates": {
+      "coverage": true,
+      "more_evidence": true,
+      "new_error": true,
+      "sum_error": true,
+      "under": true,
+      "volume": true
+    },
+    "grid": {
+      "added": 161,
+      "base": 8.223602,
+      "gains": {
+        "gain": 7.1653,
+        "interval": [
+          6.2643,
+          7.9778
+        ]
+      },
+      "hit": 0.913043,
+      "loss": 1.192526,
+      "seeds": 80,
+      "shifted_loss": 8.400779,
+      "shifted_under": 0.993789,
+      "under": 0.0,
+      "unsupported": 280
+    },
+    "mode": "linear",
+    "n": 160,
+    "ordinary": {
+      "added_vs_kind": {
+        "gain": 61.5874,
+        "interval": [
+          44.7524,
+          80.8706
+        ]
+      },
+      "after": 137,
+      "all": {
+        "base": 53.8248,
+        "loss": 14.0549
+      },
+      "before": 113,
+      "new": {
+        "base": 74.8333,
+        "loss": 13.2459
+      },
+      "vs_kind": {
+        "gain": 39.7699,
+        "interval": [
+          32.7875,
+          47.0368
+        ]
+      }
+    },
+    "start": 25100
+  },
+  "nonlinear": {
+    "changed": {
+      "added_vs_kind": null,
+      "after": 160,
+      "all": {
+        "base": 252.7781,
+        "loss": 28.287
+      },
+      "before": 160,
+      "new": {
+        "base": null,
+        "loss": null
+      },
+      "vs_kind": {
+        "gain": 224.4911,
+        "interval": [
+          213.2268,
+          236.0904
+        ]
+      }
+    },
+    "gates": {
+      "coverage": true,
+      "more_evidence": true,
+      "new_error": true,
+      "sum_error": true,
+      "under": true,
+      "volume": true
+    },
+    "grid": {
+      "added": 165,
+      "base": 4.839394,
+      "gains": {
+        "gain": 3.4553,
+        "interval": [
+          2.9513,
+          3.893
+        ]
+      },
+      "hit": 0.939394,
+      "loss": 1.422222,
+      "seeds": 84,
+      "shifted_loss": 8.14798,
+      "shifted_under": 0.963636,
+      "under": 0.0,
+      "unsupported": 280
+    },
+    "mode": "nonlinear",
+    "n": 160,
+    "ordinary": {
+      "added_vs_kind": {
+        "gain": 57.5,
+        "interval": [
+          38.3833,
+          76.7528
+        ]
+      },
+      "after": 143,
+      "all": {
+        "base": 75.7692,
+        "loss": 17.2465
+      },
+      "before": 113,
+      "new": {
+        "base": 78.5833,
+        "loss": 21.0833
+      },
+      "vs_kind": {
+        "gain": 58.5227,
+        "interval": [
+          48.9309,
+          67.7404
+        ]
+      }
+    },
+    "start": 25100
+  }
+}

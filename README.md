@@ -1,5 +1,18 @@
 # IL LABS / SOVIA
 
+**[검토 시간 분석 1.3 실행 파일](examples/IL-LABS-ML-1.3.html)** · [개발팀 확인 기록](docs/ML-130-REVIEW.md) · [사용법](docs/ML-STUDIO.md) · [드문 조합 연구](docs/ML-LOCAL-SUPPORT.md) · [접수 대조](docs/ML-RECEIPTS.md) · [오차 검증](docs/ML-STUDIO-EVIDENCE.md) · [SOVIA 이력 대조](docs/ML-FEEDBACK.md)
+
+GitHub에서 실행 파일의 Download raw file을 눌러 저장한 뒤 Chrome 또는 Edge에서 엽니다. **예제 · 드문 조합**을 열면 슬라이더 하나로 업무 비중과 지연 가정을 비교합니다. 이 실험값은 사용자 파일이나 기본 합계에 반영하지 않습니다. 모든 계산은 로컬에서 합니다. **접수 불일치** 예제에서는 600건 중 사라진 18건을 확인할 수 있습니다. 별도 접수 목록 없이 검토 기록만 분석할 수도 있습니다. 기존 7개 팀의 예제와 SOVIA 공통 예측은 그대로 유지합니다.
+
+> **2026-12-26 · [ML11–14 독립 실행판](docs/ML-STANDALONE.md) · [공통 JSON과 후속 검증](docs/ML-EXCHANGE.md)**
+> 검토 시간만 파일로 교환한다. 합성 기간 비교와 입력 변화로 감지할 수 없는 지연 시험을 완료했다. QE 공동 실행과 실측 검증은 NOT_RUN이다.
+
+> **[ML05–10 · 검토 시간과 기한 초과 분석](docs/ML-OPS.md)** · Python 3.11에서 `python -m sovia_ml examples/ops/review.json` 실행. 합성 데모만 검증했고 BOA는 기존 규칙을 유지합니다. 아래 ML01–04는 주간 분석과 기존 예제입니다.
+
+> **해커톤 개발팀 · [공통 ML 시작하기](docs/ML-START.md)**
+> Python 3.11 환경에서 `python -m sovia_ml.demo`로 7개 합성 사례를 실행하세요. [API](docs/ML-API.md) · [비교 결과](docs/ML-EVALUATION.md) · [작업 범위](docs/ML-SCOPE.md)
+> **Hackathon teams** — [Offline examples and integration guide](docs/ML-START.md). Read-only estimates. Check each event’s code reuse rules before integrating.
+
 ## ML · QE 작업방 시작점
 
 **[장기 역할 분담과 첫 공동 시험](docs/ML-QE.md)** · 2026-12-26 설계 기준
@@ -16,8 +29,8 @@ BOA는 업무 권한을 관리하고 ORBIT은 실행을 관찰한다. Simulation
 
 SOVIA is an AX platform concept for overseeing AI agents, coordinating human approvals, and controlling how data moves into and out of each connected agent. It aims to reconcile authorized actions with independently observed outcomes.
 
-> **설계 단계 · 2026-12-24**  
-> 이 저장소는 제품의 공개 설계와 개발 방향을 담고 있습니다. 실행 가능한 서비스와 데이터 게이트웨이는 아직 구현되지 않았습니다.
+> **플랫폼 설계 및 로컬 분석 모듈**
+> 이 브랜치에서는 ML 모듈을 독립 실행할 수 있습니다. 플랫폼 전체와 운영 데이터 게이트웨이는 설계 단계입니다.
 
 [플랫폼 상세 설계](docs/PLATFORM.md) · [Creature 001 — BOA](docs/BOA.md) · [데이터 게이트웨이 계획](docs/DATA-GATEWAY.md) · [개발 순서](docs/ROADMAP.md)
 
