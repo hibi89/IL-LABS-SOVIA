@@ -16,8 +16,14 @@ def main():
     read.add_argument("expected")
     read.add_argument("now", type=int)
     read.add_argument("records", nargs="*")
+    sub.add_parser("audit").add_argument("cohort")
     args = parser.parse_args()
     try:
+        if args.command == "audit":
+            from .audit import audit, load_cohort
+            result = audit(load_cohort(args.cohort))
+            print(json.dumps(result,allow_nan=False))
+            return 0 if result["status"] in ("review","no_alert") else 2
         if args.command == "emit":
             from .export import prediction
             result = prediction(load(args.request), args.event, args.run, args.build)
