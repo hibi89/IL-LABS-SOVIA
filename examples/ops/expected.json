@@ -1,0 +1,11 @@
+{
+  "event_id": "event85",
+  "run_id": "replay1",
+  "case_id": "c85",
+  "tenant_alias": "demo",
+  "observed_at": 1767531600,
+  "source_kind": "synthetic",
+  "input_version": 1,
+  "policy_version": "p1",
+  "build_ref": "b14125f"
+}
