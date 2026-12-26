@@ -1,5 +1,10 @@
 # HANDOFF — IL-LABS-SOVIA
 
+> **2026-12-26 · [ML11–14 독립 실행판](docs/ML-STANDALONE.md) · [공통 JSON과 후속 검증](docs/ML-EXCHANGE.md)**
+> 검토 시간만 파일로 교환한다. 합성 기간 비교와 입력 변화로 감지할 수 없는 지연 시험을 완료했다. QE 공동 실행과 실측 검증은 NOT_RUN이다.
+
+기준 main 32bc245, ML 모델 b14125f, 계획 94bd41c와 4b81e9c. 다음 작업은 지연 도착한 확정 결과를 이용해 오차 악화와 미결 편향을 함께 감시하는 실험이다. 공통 파일 합의 전에는 로컬 교환만 유지한다. 독립판과 호환 사본의 변경은 별도 검수한다.
+
 > **[ML05–10 · 검토 시간과 기한 초과 분석](docs/ML-OPS.md)** · Python 3.11에서 `python -m sovia_ml examples/ops/review.json` 실행. 합성 데모만 검증했고 BOA는 기존 규칙을 유지합니다. 아래 ML01–04는 주간 분석과 기존 예제입니다.
 
 구현 기준 4e01abe, feature/sovia-ml. 다음 검증은 독립 기간의 실제 검토 분과 미결 자료 확보부터 시작한다. docs/ML-PLAN-v2.md의 채택 조건을 고정하고 python -m benchmarks.verify로 합성 결과부터 대조한다.
