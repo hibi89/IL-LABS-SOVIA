@@ -140,6 +140,32 @@ def percentile(values, proportion):
     return sorted(values)[ceil(proportion*len(values))-1]
 
 
+def selective_missing(points, as_of):
+    """Detect concentration of missing results by pre-observed prediction rank."""
+    mature = [p for p in points if p.at<=as_of-DAY and not p.fallback]
+    summary = dict(eligible=len(mature),groups=[],flag=False)
+    if len(mature)<80:
+        return summary
+    ranked = sorted(mature,key=lambda p:p.estimate)
+    width = ceil(len(ranked)/4)
+    for end in ("low","high"):
+        if end=="low":
+            group = [p for p in ranked if p.estimate<=ranked[width-1].estimate]
+        else:
+            group = [p for p in ranked if p.estimate>=ranked[-width].estimate]
+        n = len(group)
+        others = len(mature)-n
+        if others<40:
+            continue
+        a = sum(not p.known(as_of) for p in group)
+        b = sum(not p.known(as_of) for p in mature)-a
+        flag = a>=8 and 10*a>=3*n and 5*(a*others-b*n)>=n*others
+        summary["groups"].append(dict(tail=end,n=n,pending=a,others=others,
+                                      other_pending=b,flag=flag))
+        summary["flag"] |= flag
+    return summary
+
+
 def safeguards(reference, points, test, as_of, types):
     """Recent arrival risk and error spikes only with labels known at each cutoff."""
     reasons = []
@@ -159,6 +185,9 @@ def safeguards(reference, points, test, as_of, types):
                 (4*t["pending"]>t["total"] or 5*t["fallback"]>t["total"])]
     if affected:
         reasons.append("type_incomplete")
-    return dict(grace_seconds=grace, expected=len(due), overdue=overdue,
+    selection = selective_missing(points,as_of)
+    if selection["flag"]:
+        reasons.append("selective_missing")
+    return dict(selection=selection,grace_seconds=grace, expected=len(due), overdue=overdue,
                 recent=len(latest), confirmed=len(known), large=large,
                 error_threshold=limit, affected=affected, reasons=reasons)

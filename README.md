@@ -1,5 +1,9 @@
 # IL LABS / SOVIA
 
+**[검토 시간 분석 1.1 실행 파일](examples/IL-LABS-ML-1.1.html)** · [사용법](docs/ML-STUDIO.md) · [검증 결과](docs/ML-STUDIO-EVIDENCE.md) · [예측과 확정 결과 대조](docs/ML-FEEDBACK.md)
+
+GitHub에서 실행 파일의 Download raw file을 눌러 저장한 뒤 Chrome 또는 Edge에서 엽니다. 합성 예제에서 건수와 업무 조건을 바꾸거나 처리 지연을 선택해 보세요. 모든 계산은 로컬에서 합니다. 기존 7개 팀의 예제와 SOVIA 공통 예측은 그대로 유지합니다.
+
 > **2026-12-26 · [ML11–14 독립 실행판](docs/ML-STANDALONE.md) · [공통 JSON과 후속 검증](docs/ML-EXCHANGE.md)**
 > 검토 시간만 파일로 교환한다. 합성 기간 비교와 입력 변화로 감지할 수 없는 지연 시험을 완료했다. QE 공동 실행과 실측 검증은 NOT_RUN이다.
 

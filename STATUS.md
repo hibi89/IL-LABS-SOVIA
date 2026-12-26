@@ -1,5 +1,9 @@
 # STATUS — IL-LABS-SOVIA
 
+**[검토 시간 분석 1.1 실행 파일](examples/IL-LABS-ML-1.1.html)** · [사용법](docs/ML-STUDIO.md) · [검증 결과](docs/ML-STUDIO-EVIDENCE.md) · [예측과 확정 결과 대조](docs/ML-FEEDBACK.md)
+
+ML15–20 · 2026-12-26 UTC. 결과 도착 시점 기준의 감시, 회귀와 트리의 시간순 비교, 오프라인 화면, 단건·묶음 분석, 누락 경고를 구현했다. 합성 실험에서 정상 시나리오 두 종류만 모델을 제시했다. 실측 경제성과 QE 독립 검토는 미확인이다. 배포는 보류한다.
+
 > **2026-12-26 · [ML11–14 독립 실행판](docs/ML-STANDALONE.md) · [공통 JSON과 후속 검증](docs/ML-EXCHANGE.md)**
 > 검토 시간만 파일로 교환한다. 합성 기간 비교와 입력 변화로 감지할 수 없는 지연 시험을 완료했다. QE 공동 실행과 실측 검증은 NOT_RUN이다.
 

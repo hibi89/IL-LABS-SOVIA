@@ -3,12 +3,16 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 import sys
 
-VERSION = "1.0.0"
-MODULES = ("__init__", "__main__", "core", "adapters", "models", "operations")
+VERSION = "1.1.0"
+MODULES = ("__init__", "__main__", "core", "adapters", "models", "operations",
+           "intake", "feedback", "studio", "planning", "forest", "practice", "review_cli")
 ENTRY = """import sys
 from sovia_ml.__main__ import main
 if sys.argv[1:] == ["--version"]:
     print("IL LABS ML {version}")
+elif sys.argv[1:2] == ["review"]:
+    from sovia_ml.review_cli import main as review
+    sys.exit(review(sys.argv[2:]))
 else:
     sys.exit(main(sys.argv[1:]))
 """

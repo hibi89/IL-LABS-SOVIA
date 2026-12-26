@@ -1,0 +1,183 @@
+"""Offline end-to-end exercise. Optional developer dependency: Python Playwright."""
+from pathlib import Path
+import sys, json, tempfile
+from playwright.sync_api import sync_playwright
+from sovia_ml.practice import example,END
+from sovia_ml.studio import analyze_csv
+from benchmarks.parity import differences
+from benchmarks.censoring import sample as masked_sample
+
+
+def check(file,shots=None):
+    with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
+        browser=p.chromium.launch(headless=True)
+        page=browser.new_context(viewport={"width":1366,"height":900},offline=True,accept_downloads=True).new_page()
+        page.set_default_timeout(18000)
+        errors=[]
+        outgoing=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        page.on("console",lambda m:errors.append(m.text[:250]) if m.type=="error" else None)
+        page.on("request",lambda r:outgoing.append(r.url[:50]) if r.url.startswith(("http:","https:")) else None)
+        q=lambda k:page.locator("#"+k)
+        def shot(k):
+            if shots:
+                page.screenshot(path=str(Path(shots)/("check-"+k+".png")),full_page=True)
+        def done():
+            # Let the product's own 30s watchdog reach a visible failure state.
+            q("waiting").wait_for(state="hidden",timeout=36000)
+        def scenario(name):
+            q("scenario").select_option(name)
+            done()
+            assert q("report").is_visible(),errors
+        def put(raw,custom=None):
+            q("upload").click()
+            if custom:
+                q("customCuts").locator("summary").click()
+                for k,v in custom.items():
+                    q(k).fill(v)
+            q("input").set_input_files(dict(name="private-example.csv",mimeType="text/csv",buffer=raw))
+            done()
+        def take(button):
+            with page.expect_download() as item:
+                q(button).click()
+            path=Path(folder)/item.value.suggested_filename
+            item.value.save_as(path)
+            return path
+        page.goto(file.resolve().as_uri(),wait_until="domcontentloaded",timeout=45000)
+        done()
+        assert q("report").is_visible(),errors
+        assert "참고 가능" in q("state").inner_text()
+        assert "관측 평균" in q("meaning").inner_text()
+        shot("initial")
+        start=q("estimate").inner_text()
+        q("count").fill("200")
+        assert q("estimate").inner_text()!=start
+        q("range").press("ArrowRight")
+        assert q("count").input_value()=="201"
+        q("changePlan").click()
+        q("planAnswer").locator("strong").wait_for()
+        q("planLines").fill("999")
+        page.get_by_text("학습 범위를 벗어났어요",exact=False).wait_for()
+        assert q("applyPlan").is_disabled()
+        q("planLines").fill("11")
+        q("planExceptions").fill("2")
+        q("planAnswer").locator("strong").wait_for()
+        q("applyPlan").click()
+        assert "11개" in q("meaning").inner_text()
+        q("save").click()
+        snapshot=json.loads(take("numbers").read_bytes())
+        assert snapshot["scenario"]["lines"]==11 and snapshot["scenario"]["quantity"]==201
+        assert abs(snapshot["scenario"]["total"]-snapshot["scenario"]["estimate"]*201)<1e-5
+        q("changePlan").click()
+        q("clearPlan").click()
+        assert q("activePlan").is_hidden()
+        q("manyPlan").click()
+        q("planAnswer").locator("strong").wait_for()
+        q("orders").fill("1,15,2,30\n2,9000,3,70")
+        page.get_by_text("2줄 · 학습 범위를",exact=False).wait_for()
+        assert q("applyBatch").is_disabled()
+        q("orders").fill("1,15,2,30\n2,16,3,70")
+        q("planAnswer").locator("strong").wait_for()
+        shot("batch")
+        q("applyBatch").click()
+        assert q("planner").is_hidden() and "100건" in q("meaning").text_content()
+        q("save").click()
+        batch=json.loads(take("numbers").read_bytes())["scenario"]
+        assert batch["quantity"]==100 and batch["rows"]==2 and batch["status"]=="preview"
+        assert "text" not in batch
+        past_total=q("activePlan").text_content()
+        q("save").click()
+        report=take("reportFile").read_text(encoding="utf-8")
+        assert past_total and past_total in report and "여러 업무 합계 · 100건" in report
+        scenario("delay")
+        assert not q("activePlan").text_content()
+        q("save").click()
+        report=take("reportFile").read_text(encoding="utf-8")
+        assert past_total not in report and 'id="activePlan"' not in report and "오차" in report
+        scenario("linear")
+        q("changePlan").click()
+        q("clearPlan").click()
+        q("b-summary").focus()
+        page.keyboard.press("ArrowRight")
+        assert q("p-models").is_visible()
+        page.keyboard.press("End")
+        assert q("p-quality").is_visible()
+        page.keyboard.press("Home")
+        q("guide").click()
+        page.keyboard.press("Escape")
+        assert not q("dialog").is_visible()
+        scenario("nonlinear")
+        assert "트리" in q("comparison").inner_text()
+        scenario("delay")
+        shot("delay")
+        assert q("planner").is_hidden() and q("changePlan").is_hidden() and "오차" in q("estimate").inner_text()
+        scenario("missing")
+        assert "대기" in q("state").inner_text()
+        scenario("noise")
+        assert "유지" in q("state").inner_text()
+        scenario("linear")
+        q("upload").click()
+        shot("upload")
+        blank=take("blank")
+        sample=take("filled")
+        assert sample.read_bytes()==example()
+        assert blank.read_bytes().splitlines()[0]==example().splitlines()[0]
+        q("close").click()
+        raw=example("nonlinear").replace(b"demo",b"HIDDEN_ALIAS")
+        put(raw,{"asOf":"2026-01-27T09:00","trainCut":"2026-01-13T21:00","testCut":"2026-01-18T21:00"})
+        assert q("report").is_visible(),q("cause").text_content()
+        q("save").click()
+        results=take("numbers")
+        expect=analyze_csv(raw,END)
+        actual=json.loads(results.read_bytes())
+        workload=actual.pop("workload")
+        assert workload["basis"]=="historical_mean"
+        assert abs(workload["total"]-expect["history"]["mean"]*100)<.0001
+        diff=list(differences(actual,expect))
+        assert not diff,diff[:3]
+        q("save").click()
+        html=take("reportFile")
+        for path in [html,results]:
+            for word in (b"HIDDEN_ALIAS",b"private-example",b"r0001",b"<script",b"workerCode",b"PRACTICE"):
+                assert word not in path.read_bytes(),word
+        copy=page.context.new_page()
+        copy.goto(html.as_uri())
+        assert copy.locator("#p-models").is_visible()
+        assert copy.locator("#p-quality").is_visible()
+        assert copy.locator("script").count()==0
+        copy.close()
+        put(b"\n".join(example().splitlines()[:41]))
+        assert q("diagnosis").is_visible()
+        assert "200건" in q("diagnosis").text_content()
+        assert q("save").is_disabled() and q("report").is_hidden()
+        shot("short")
+        put(b"private name,secret\nHIDDEN_ALIAS,password")
+        assert q("problem").is_visible() and q("report").is_hidden() and q("save").is_disabled()
+        assert "HIDDEN_ALIAS" not in page.locator("body").inner_text()
+        assert not q("estimate").inner_text()
+        q("reset").click()
+        done()
+        put(masked_sample(20100,"hidden_high")[0])
+        assert "한쪽" in q("estimate").inner_text()
+        assert q("changePlan").is_hidden()
+        put(example("missing").decode("utf-8-sig").encode("cp949"))
+        assert q("report").is_visible() and q("planner").is_hidden()
+        for w in [320,390,600,768,850,1024,1440]:
+            page.set_viewport_size({"width":w,"height":820})
+            for target in ["b-summary","b-models","b-quality"]:
+                q(target).click()
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(w,target)
+            if w in (320,390):
+                q("upload").click()
+                assert q("dialog").evaluate("el=>el.scrollWidth<=el.clientWidth"),w
+                shot(f"mobile{w}")
+                q("close").click()
+        scenario("linear")
+        assert not outgoing,outgoing
+        assert not errors,errors
+        browser.close()
+        print("PASS offline examples, upload, cutoff parity, stale clearing, downloads, keyboard and 7 widths")
+
+
+if __name__=="__main__":
+    check(Path(sys.argv[1]),sys.argv[2] if len(sys.argv)>2 else None)

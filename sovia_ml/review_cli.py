@@ -1,0 +1,60 @@
+"""Offline machine-readable entry point. No uploads, telemetry or persistence."""
+import argparse
+import json
+from pathlib import Path
+import sys
+from time import time
+
+from .core import Invalid, check
+from .intake import timestamp, LIMIT, readiness
+from .studio import session
+from .practice import MODES, example, END
+
+
+def main(args=None):
+    parser=argparse.ArgumentParser(description="Local review time analysis")
+    source=parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--csv",metavar="PATH")
+    source.add_argument("--example",choices=MODES)
+    parser.add_argument("--as-of",help="Exclusive end in UTC seconds or ISO timestamp, naive input means KST")
+    parser.add_argument("--cuts",nargs=2,metavar=("SELECT_FROM","EVALUATE_FROM"))
+    scenario=parser.add_mutually_exclusive_group()
+    scenario.add_argument("--check",action="store_true")
+    scenario.add_argument("--batch",metavar="SCENARIOS.json")
+    scenario.add_argument("--plan",nargs=4,metavar=("KIND_ALIAS","LINES","EXCEPTIONS","QUANTITY"))
+    a=parser.parse_args(args)
+    try:
+        if a.example:
+            raw=example(a.example)
+        elif a.csv=="-":
+            raw=sys.stdin.buffer.read(LIMIT+1)
+        else:
+            with Path(a.csv).open("rb") as stream:
+                raw=stream.read(LIMIT+1)
+        end = timestamp(a.as_of) if a.as_of else END if a.example else int(time())
+        if a.check:
+            check(not a.cuts,"invalid_cuts")
+            print(json.dumps(readiness(raw,end),indent=2))
+            return 0
+        cuts = tuple(map(timestamp,a.cuts)) if a.cuts else None
+        r,planner=session(raw,end,cuts)
+        if a.batch:
+            from .__main__ import unique
+            with Path(a.batch).open("rb") as stream:
+                content=stream.read(65537)
+            check(len(content)<=65536,"invalid_batch")
+            r["scenario"]=planner.batch(json.loads(content.decode("utf-8-sig"),object_pairs_hook=unique))
+        if a.plan:
+            check(any(t["kind"]==a.plan[0] for t in r["segments"]),"invalid_type")
+            check(all(v.isascii() and v.isdigit() and len(v)<=7 for v in a.plan[1:]),"invalid_count")
+            r["scenario"]=planner.estimate(a.plan[0],*map(int,a.plan[1:]))
+        print(json.dumps(r,allow_nan=False,indent=2))
+        return 0
+    except (OSError,ValueError,RecursionError) as e:
+        print(json.dumps({"error":str(e) if isinstance(e,Invalid) else "unreadable_input",
+                          "deployment":"hold"}))
+        return 2
+
+
+if __name__=="__main__":
+    sys.exit(main())

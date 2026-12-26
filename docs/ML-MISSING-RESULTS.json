@@ -1,0 +1,59 @@
+{
+  "additional_reasons": {
+    "stress_kind_missing": {
+      "selective_missing": 3
+    }
+  },
+  "new_cohorts": {
+    "loss_clean": {
+      "start": 21100,
+      "n": 60,
+      "mode": "clean",
+      "shown": 60,
+      "reasons": {},
+      "mean_bias": 0
+    },
+    "loss_uniform": {
+      "start": 21100,
+      "n": 60,
+      "mode": "uniform",
+      "shown": 58,
+      "reasons": {
+        "late_or_missing_truth": 2
+      },
+      "mean_bias": -0.0103
+    },
+    "loss_hidden_high": {
+      "start": 21100,
+      "n": 60,
+      "mode": "hidden_high",
+      "shown": 0,
+      "reasons": {
+        "late_or_missing_truth": 2,
+        "selective_missing": 60,
+        "type_incomplete": 1
+      },
+      "mean_bias": -1.1546
+    },
+    "loss_hidden_low": {
+      "start": 21100,
+      "n": 60,
+      "mode": "hidden_low",
+      "shown": 0,
+      "reasons": {
+        "selective_missing": 60
+      },
+      "mean_bias": 1.154
+    },
+    "loss_unpredictable": {
+      "start": 21100,
+      "n": 60,
+      "mode": "unpredictable",
+      "shown": 58,
+      "reasons": {
+        "late_or_missing_truth": 2
+      },
+      "mean_bias": -1.259
+    }
+  }
+}

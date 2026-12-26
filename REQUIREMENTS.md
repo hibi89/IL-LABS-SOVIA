@@ -1,5 +1,9 @@
 # REQUIREMENTS — IL-LABS-SOVIA
 
+**[검토 시간 분석 1.1 실행 파일](examples/IL-LABS-ML-1.1.html)** · [사용법](docs/ML-STUDIO.md) · [검증 결과](docs/ML-STUDIO-EVIDENCE.md) · [예측과 확정 결과 대조](docs/ML-FEEDBACK.md)
+
+ML15–20 · [계획](docs/ML-STUDIO-PLAN.md)의 시점 분리와 사용자 자료 보호, [다음 기간](docs/ML-PROSPECTIVE.md), [업무 묶음](docs/ML-WORKLOAD.md), [편향된 누락](docs/ML-MISSING.md)의 기준을 적용한다. 기록 부족·결과 지연·표본 밖 조건을 숨기지 않는다. 기존 승인, 실행, QE 검사 선택과 승격 권한은 그대로 둔다.
+
 > **2026-12-26 · [ML11–14 독립 실행판](docs/ML-STANDALONE.md) · [공통 JSON과 후속 검증](docs/ML-EXCHANGE.md)**
 > 검토 시간만 파일로 교환한다. 합성 기간 비교와 입력 변화로 감지할 수 없는 지연 시험을 완료했다. QE 공동 실행과 실측 검증은 NOT_RUN이다.
 

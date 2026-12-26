@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>검토 시간 분석 · IL LABS ML</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-logo" viewBox="0 0 32 32"><path d="M3 22 13 4h6L9 22z" fill="currentColor"/><path d="M11 26 22 6h6L17 26z" fill="currentColor"/><path d="m20 26 6-11 4 11z" fill="#54d8cf"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.25C12.7 12.4 12 12.6 12 14m0 2.8v.1"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zM13 3v7h7M7.5 13.5h9m-9 3.5h9M11 13.5V17"/></symbol>
+ <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.2 4.4a2 2 0 0 1 3.6 0L22 19q.7 2-2 2H4q-2.7 0-2-2zM12 10v4m0 3v.1"/></symbol>
+ <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+</svg>
+<a class="skip" href="#main">분석 결과로 이동</a>
+<header class="bar"><div class="wrap nav">
+  <div class="brand"><span class="logo"><svg aria-hidden="true"><use href="#i-logo"/></svg></span>IL LABS <span class="ml">ML</span></div>
+  <div class="nav-actions">
+    <span class="privacy"><svg class="ico"><use href="#i-lock"/></svg>이 기기에서만 분석</span>
+    <button class="plain" id="guide" aria-label="사용법"><svg class="ico"><use href="#i-help"/></svg><span>사용법</span></button>
+    <button id="save" disabled><svg class="ico"><use href="#i-save"/></svg>보고서 저장</button>
+  </div>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+ <section class="heading">
+  <div><h1>검토 시간 분석</h1><div id="context" class="meta">예제 데이터를 준비하고 있어요.</div></div>
+  <div class="files">
+    <label class="choose"><svg class="ico"><use href="#i-file"/></svg>
+      <select id="scenario" aria-label="예제 데이터 선택">
+        <option value="linear">예제 · 일반 검토</option>
+        <option value="nonlinear">예제 · 복합 조건</option>
+        <option value="delay">예제 · 처리 지연</option>
+        <option value="missing">예제 · 결과 누락</option>
+        <option value="noise">예제 · 관련성 낮음</option>
+        <option hidden disabled value="own">내 CSV 파일</option>
+      </select>
+      <svg class="ico down"><use href="#i-down"/></svg>
+    </label>
+    <button class="primary" id="upload"><svg class="ico"><use href="#i-upload"/></svg>내 CSV 분석</button>
+  </div>
+ </section>
+ <div id="live" class="sr" role="status" aria-live="polite"></div>
+ <div id="waiting" class="box waiting"><span class="spinner"></span>데이터를 시간순으로 검증하고 있어요.</div>
+ <div id="problem" role="alert" class="box" hidden><h2 id="problemTitle">분석을 시작할 수 없어요</h2><p id="cause"></p><div id="diagnosis" hidden></div><button id="again" class="primary">다른 파일 선택</button> <button id="reset">예제로 돌아가기</button></div>
+ <div id="report" hidden>
+  <section class="summary" aria-label="분석 요약">
+   <article class="forecast">
+    <svg id="art" viewBox="0 0 460 320" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="forecast-body">
+     <div class="forecast-title"><h2 id="outTitle">예상 작업 시간</h2><span id="state"></span></div>
+     <div id="estimate"></div>
+     <p id="meaning"></p><p id="activePlan" hidden></p><div class="plan-buttons"><button id="changePlan" hidden>업무 조건 설정</button><button id="manyPlan" hidden>여러 업무 합산</button></div>
+     <div id="planner">
+       <div class="qty"><label for="count">검토 건수</label><div><input id="count" type="number" min="1" max="1000" step="1" inputmode="numeric" value="100" aria-describedby="helpCount"><span>건</span></div></div>
+       <input type="range" min="1" max="1000" value="100" id="range" aria-label="검토 건수 조정">
+       <div class="limits" id="helpCount"><span>1건</span><span>1,000건</span></div>
+     </div>
+     <div id="hold" hidden><strong>다음에 할 일</strong><p id="action"></p></div>
+    </div>
+   </article>
+   <article class="box trend">
+     <div class="row"><h2>건당 평균 오차</h2><span class="pill" id="gain"></span></div>
+     <div class="comparison" id="comparison"></div>
+     <div class="plot"><svg id="chart" viewBox="0 0 640 165" role="img" aria-label="접수 순서에 따른 12구간의 건당 평균 절대 오차"></svg><div class="tip" id="tip" hidden></div></div>
+     <div id="chartCaption" class="tiny"></div>
+   </article>
+  </section>
+  <section class="box evidence">
+   <div class="tabline"><div role="tablist" aria-label="분석 상세" id="tabs">
+    <button role="tab" id="b-summary" aria-controls="p-summary" aria-selected="true">판단 근거</button>
+    <button role="tab" id="b-models" aria-controls="p-models" aria-selected="false" tabindex="-1">모델 비교</button>
+    <button role="tab" id="b-quality" aria-controls="p-quality" aria-selected="false" tabindex="-1">데이터 점검</button>
+   </div><span id="evalRange" class="tiny"></span></div>
+   <div role="tabpanel" id="p-summary" aria-labelledby="b-summary" tabindex="0"></div>
+   <div role="tabpanel" id="p-models" aria-labelledby="b-models" tabindex="0" hidden></div>
+   <div role="tabpanel" id="p-quality" aria-labelledby="b-quality" tabindex="0" hidden></div>
+  </section>
+  <p class="notice" id="notice"></p>
+ </div>
+ <footer><span>IL LABS ML <b>1.1</b></span><span>검토 시간 전용 · 참고용 분석 · 자동 승인 없음</span></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+ <div class="dialog-top"><h2 id="dialogTitle"></h2><button id="close" class="plain" aria-label="닫기"><svg class="ico"><use href="#i-close"/></svg></button></div>
+ <div id="dialogBody"></div>
+</dialog>
+<noscript>이 도구는 브라우저의 자바스크립트가 필요합니다. 네트워크 연결은 사용하지 않습니다.</noscript>
+<script id="workerCode" type="text/plain">/*WORKER*/</script>
+<script>/*DATA*/</script>
+<script>/*APP*/</script>
+</body></html>

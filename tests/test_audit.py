@@ -38,6 +38,24 @@ class FeedbackReader(TestCase):
         self.assertIsNone(out["feedback"]["recent"]["mae"])
         self.assertEqual(out["feedback"]["recent"]["pending"],60)
 
+    def test_selective_loss_is_not_a_clean_delivery_record(self):
+        # Perfectly matched synthetic outcomes for the records that arrived.
+        # Eight missing in the slowest mature quarter are easy to miss overall.
+        for i,(item,truth) in enumerate(zip(self.data["deliveries"],self.data["confirmed"])):
+            item["prediction"]["estimate"]=truth["minutes"]=i+1
+        self.assertEqual(audit(self.data)["status"],"no_alert")
+        for truth in self.data["confirmed"][185:193]:
+            truth["available_at"]=self.data["as_of"]
+        result=audit(self.data)
+        self.assertEqual(result["feedback"]["status"],"no_alert")
+        self.assertEqual(result["safeguards"]["reasons"],["selective_missing"])
+        self.assertEqual(result["status"],"review")
+        self.assertEqual(result["verification"],"unknown")
+        self.assertEqual(result["deployment"],"hold")
+        for truth in self.data["confirmed"][185:193]:
+            truth["minutes"]+=70
+        self.assertEqual(result,audit(self.data))
+
     def test_duplicate_and_conflict(self):
         copy=deepcopy(self.data["deliveries"][0])
         copy["received_at"]+=900
