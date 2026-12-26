@@ -1,6 +1,7 @@
 """Optional local backend bridge for synthetic inputs."""
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
+from time import monotonic
 
 from .__main__ import LIMIT, run
 
@@ -20,29 +21,49 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def do_POST(self):
-        if self.path not in ("/v1/analyze", "/v2/advise", "/v2/review"):
-            return self.reply(404, {"error": "unknown_route"})
-        if (self.headers.get("Origin") is not None or
-                self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}"):
-            return self.reply(403, {"error": "local_backend_only"})
-        if self.headers.get_content_type() != "application/json":
-            return self.reply(415, {"error": "json_required"})
+    def body_size(self):
         sizes = self.headers.get_all("Content-Length", [])
         if (len(sizes) != 1 or not sizes[0].isascii() or not sizes[0].isdigit()
                 or len(sizes[0]) > 9 or "Transfer-Encoding" in self.headers):
-            return self.reply(400, {"error": "invalid_length"})
-        size = int(sizes[0])
-        if size > LIMIT:
-            self.reply(413, {"error": "payload_too_large"})
-            # Closing with unread bytes can reset the connection on Windows.
-            # Discard a bounded prefix only, without parsing or delaying the reply.
-            self.connection.settimeout(0.2)
-            try:
-                self.rfile.read(min(size, 2 * LIMIT))
-            except OSError:
-                pass
+            return None
+        return int(sizes[0])
+
+    def reject(self, status, reason):
+        # Send first. Closing with unread request bytes can discard the
+        # response on Windows. Never parse this body or dispatch it to ML.
+        self.close_connection = True
+        self.reply(status, {"error": reason})
+        size = self.body_size()
+        if not size:
             return
+        remaining = min(size, 2 * LIMIT)
+        deadline = monotonic() + 0.2
+        try:
+            while remaining:
+                timeout = deadline - monotonic()
+                if timeout <= 0:
+                    break
+                self.connection.settimeout(timeout)
+                data = self.rfile.read1(min(remaining, 16384))
+                if not data:
+                    break
+                remaining -= len(data)
+        except OSError:
+            pass
+
+    def do_POST(self):
+        if self.path not in ("/v1/analyze", "/v2/advise", "/v2/review"):
+            return self.reject(404, "unknown_route")
+        if (self.headers.get("Origin") is not None or
+                self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}"):
+            return self.reject(403, "local_backend_only")
+        if self.headers.get_content_type() != "application/json":
+            return self.reject(415, "json_required")
+        size = self.body_size()
+        if size is None:
+            return self.reject(400, "invalid_length")
+        if size > LIMIT:
+            return self.reject(413, "payload_too_large")
         raw = self.rfile.read(size)
         if len(raw) != size:
             return self.reply(400, {"error": "truncated_body"})

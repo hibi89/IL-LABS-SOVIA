@@ -34,6 +34,8 @@ python -m sovia_ml -
 
 ## 로컬 백엔드 HTTP
 
+[Windows 오류 응답 재현과 수정 기록](ML-BRIDGE-RECOVERY.md)에서 거절 처리와 확인 범위를 볼 수 있습니다. HTML 및 단독 실행 파일은 서버를 시작하지 않습니다.
+
 첫 터미널에서 `python -m sovia_ml.server`를 실행합니다. 두 번째 터미널에서 아래 명령 중 하나를 실행하세요.
 
 ```powershell
