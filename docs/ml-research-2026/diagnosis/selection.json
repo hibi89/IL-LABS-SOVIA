@@ -1,0 +1,99 @@
+{
+  "selected": {
+    "single": "ET",
+    "engineered": "plus_XGB",
+    "combined": "change_rank",
+    "candidate": "change_rank"
+  },
+  "metrics": {
+    "LR": {
+      "alerts": 817,
+      "hits": 139,
+      "false": 608,
+      "unknown": 70,
+      "total": 404,
+      "ap": 0.17015770280344833
+    },
+    "ET": {
+      "alerts": 817,
+      "hits": 157,
+      "false": 563,
+      "unknown": 97,
+      "total": 404,
+      "ap": 0.20078039539398532
+    },
+    "RF": {
+      "alerts": 817,
+      "hits": 156,
+      "false": 570,
+      "unknown": 91,
+      "total": 404,
+      "ap": 0.2158986733351198
+    },
+    "XGB": {
+      "alerts": 817,
+      "hits": 150,
+      "false": 588,
+      "unknown": 79,
+      "total": 404,
+      "ap": 0.22542703551582882
+    },
+    "plus_ET": {
+      "alerts": 817,
+      "hits": 170,
+      "false": 557,
+      "unknown": 90,
+      "total": 404,
+      "ap": 0.2299585403566653
+    },
+    "plus_RF": {
+      "alerts": 817,
+      "hits": 167,
+      "false": 561,
+      "unknown": 89,
+      "total": 404,
+      "ap": 0.26793517848613646
+    },
+    "plus_XGB": {
+      "alerts": 817,
+      "hits": 171,
+      "false": 555,
+      "unknown": 91,
+      "total": 404,
+      "ap": 0.2578959197174586
+    },
+    "changes_XGB": {
+      "alerts": 817,
+      "hits": 170,
+      "false": 567,
+      "unknown": 80,
+      "total": 404,
+      "ap": 0.27126945402592434
+    },
+    "peer_rank": {
+      "alerts": 817,
+      "hits": 174,
+      "false": 553,
+      "unknown": 90,
+      "total": 404,
+      "ap": 0.24231894329421486
+    },
+    "change_rank": {
+      "alerts": 817,
+      "hits": 176,
+      "false": 551,
+      "unknown": 90,
+      "total": 404,
+      "ap": 0.2530864397939864
+    },
+    "base_rank": {
+      "alerts": 817,
+      "hits": 156,
+      "false": 573,
+      "unknown": 88,
+      "total": 404,
+      "ap": 0.20289982866434725
+    }
+  },
+  "source": "837f2a5d28f9876b1ce91bb2e3df60996f2c05b949478328c2bfc529d4e928e3"
+}

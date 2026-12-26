@@ -1,5 +1,7 @@
 # HANDOFF — IL-LABS-SOVIA
 
+**[ML 연구 중단 사유 · 실험 기록 · 재개 절차](docs/ml-research-2026/README.md)** · 독자 예측 엔진의 개발을 중단했다. 기존 1.3과 SOVIA 연동은 유지한다.
+
 **[검토 시간 분석 1.3 실행 파일](examples/IL-LABS-ML-1.3.html)** · [개발팀 확인 기록](docs/ML-130-REVIEW.md) · [사용법](docs/ML-STUDIO.md) · [드문 조합 연구](docs/ML-LOCAL-SUPPORT.md) · [접수 대조](docs/ML-RECEIPTS.md) · [오차 검증](docs/ML-STUDIO-EVIDENCE.md) · [SOVIA 이력 대조](docs/ML-FEEDBACK.md)
 
 ### 2026-12-26 UTC · 검토 시간 분석 1.3.0

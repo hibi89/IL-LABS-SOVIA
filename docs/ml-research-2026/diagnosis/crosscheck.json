@@ -1,0 +1,36 @@
+{
+  "history": {
+    "n": 113354,
+    "events": 208,
+    "reference": {
+      "alerts": 1161,
+      "hits": 42,
+      "pending": 139
+    },
+    "candidate": {
+      "alerts": 1161,
+      "hits": 53,
+      "pending": 125
+    }
+  },
+  "short": {
+    "n": 3987,
+    "events": 15,
+    "reference": {
+      "alerts": 7,
+      "hits": 2,
+      "pending": 0
+    },
+    "candidate": {
+      "alerts": 7,
+      "hits": 2,
+      "pending": 0
+    }
+  },
+  "training_and_selection_devices": 31295,
+  "verified_rankings": 132,
+  "hashes": {
+    "selection.parquet": "5f5588e4b40d1efd4b59843775ddce7cae8d3e2a8613a27726faf96f9dc4e379",
+    "evaluation.parquet": "e1b54c521f58e566cfa1ce18792db9c70b3c2f8b3742bb7c20ca3c94793f71bb"
+  }
+}

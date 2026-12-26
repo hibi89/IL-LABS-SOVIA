@@ -1,0 +1,647 @@
+{
+  "selected": {
+    "single": "ET",
+    "engineered": "plus_XGB",
+    "combined": "change_rank",
+    "candidate": "change_rank"
+  },
+  "summary": {
+    "LR": {
+      "alerts": 1168,
+      "hits": 20,
+      "false": 925,
+      "unknown": 223,
+      "total": 223,
+      "ap": 0.00904547236924067
+    },
+    "ET": {
+      "alerts": 1168,
+      "hits": 44,
+      "false": 985,
+      "unknown": 139,
+      "total": 223,
+      "ap": 0.024539252939802927
+    },
+    "RF": {
+      "alerts": 1168,
+      "hits": 52,
+      "false": 988,
+      "unknown": 128,
+      "total": 223,
+      "ap": 0.030157407187587235
+    },
+    "XGB": {
+      "alerts": 1168,
+      "hits": 50,
+      "false": 974,
+      "unknown": 144,
+      "total": 223,
+      "ap": 0.027255226021373098
+    },
+    "plus_ET": {
+      "alerts": 1168,
+      "hits": 51,
+      "false": 982,
+      "unknown": 135,
+      "total": 223,
+      "ap": 0.048309951086781044
+    },
+    "plus_RF": {
+      "alerts": 1168,
+      "hits": 54,
+      "false": 990,
+      "unknown": 124,
+      "total": 223,
+      "ap": 0.05012021819813161
+    },
+    "plus_XGB": {
+      "alerts": 1168,
+      "hits": 53,
+      "false": 973,
+      "unknown": 142,
+      "total": 223,
+      "ap": 0.04416277049376536
+    },
+    "changes_XGB": {
+      "alerts": 1168,
+      "hits": 55,
+      "false": 1018,
+      "unknown": 95,
+      "total": 223,
+      "ap": 0.04852748778451178
+    },
+    "peer_rank": {
+      "alerts": 1168,
+      "hits": 55,
+      "false": 976,
+      "unknown": 137,
+      "total": 223,
+      "ap": 0.05280558032656531
+    },
+    "change_rank": {
+      "alerts": 1168,
+      "hits": 55,
+      "false": 988,
+      "unknown": 125,
+      "total": 223,
+      "ap": 0.056834707647665544
+    },
+    "base_rank": {
+      "alerts": 1168,
+      "hits": 55,
+      "false": 970,
+      "unknown": 143,
+      "total": 223,
+      "ap": 0.031764027984809186
+    }
+  },
+  "primary": {
+    "reference": "ET",
+    "candidate": "change_rank",
+    "change": 11,
+    "gain_pp": 4.932735426008969,
+    "interval": [
+      1.6875864269758538,
+      9.223300970873787
+    ],
+    "better": 6,
+    "worse": 0,
+    "added": 17,
+    "lost": 6,
+    "unknown_change": -14,
+    "worst": -34,
+    "best": 42,
+    "periods": [
+      [
+        13,
+        6,
+        6
+      ],
+      [
+        12,
+        2,
+        2
+      ],
+      [
+        33,
+        8,
+        7
+      ],
+      [
+        18,
+        3,
+        3
+      ],
+      [
+        24,
+        4,
+        4
+      ],
+      [
+        19,
+        6,
+        6
+      ],
+      [
+        15,
+        2,
+        1
+      ],
+      [
+        18,
+        3,
+        2
+      ],
+      [
+        13,
+        8,
+        6
+      ],
+      [
+        25,
+        7,
+        5
+      ],
+      [
+        16,
+        5,
+        1
+      ],
+      [
+        17,
+        1,
+        1
+      ]
+    ]
+  },
+  "criteria": {
+    "events": true,
+    "minimum": true,
+    "positive": true,
+    "beats_all": true,
+    "censoring": true
+  },
+  "eligible": true,
+  "sensitivity": {
+    "5": {
+      "candidate": {
+        "alerts": 582,
+        "hits": 46,
+        "false": 470,
+        "unknown": 66,
+        "total": 223,
+        "ap": 0.056834707647665544
+      },
+      "reference": {
+        "alerts": 582,
+        "hits": 27,
+        "false": 484,
+        "unknown": 71,
+        "total": 223,
+        "ap": 0.024539252939802927
+      }
+    },
+    "10": {
+      "candidate": {
+        "alerts": 1168,
+        "hits": 55,
+        "false": 988,
+        "unknown": 125,
+        "total": 223,
+        "ap": 0.056834707647665544
+      },
+      "reference": {
+        "alerts": 1168,
+        "hits": 44,
+        "false": 985,
+        "unknown": 139,
+        "total": 223,
+        "ap": 0.024539252939802927
+      }
+    },
+    "20": {
+      "candidate": {
+        "alerts": 2341,
+        "hits": 69,
+        "false": 2042,
+        "unknown": 230,
+        "total": 223,
+        "ap": 0.056834707647665544
+      },
+      "reference": {
+        "alerts": 2341,
+        "hits": 67,
+        "false": 2056,
+        "unknown": 218,
+        "total": 223,
+        "ap": 0.024539252939802927
+      }
+    },
+    "30": {
+      "candidate": {
+        "alerts": 3514,
+        "hits": 78,
+        "false": 3113,
+        "unknown": 323,
+        "total": 223,
+        "ap": 0.056834707647665544
+      },
+      "reference": {
+        "alerts": 3514,
+        "hits": 71,
+        "false": 3192,
+        "unknown": 251,
+        "total": 223,
+        "ap": 0.024539252939802927
+      }
+    }
+  },
+  "family": {
+    "Hitachi HDS5C3030ALA630": {
+      "n": 11,
+      "hits": 1,
+      "baseline": 0
+    },
+    "Hitachi HDS722020ALA330": {
+      "n": 17,
+      "hits": 3,
+      "baseline": 2
+    },
+    "ST3000DM001": {
+      "n": 10,
+      "hits": 6,
+      "baseline": 8
+    },
+    "ST31500541AS": {
+      "n": 17,
+      "hits": 6,
+      "baseline": 5
+    },
+    "ST4000DM000": {
+      "n": 97,
+      "hits": 27,
+      "baseline": 20
+    }
+  },
+  "days": 12,
+  "n": 117341,
+  "unknown": 986,
+  "devices": 11989,
+  "selection": {
+    "n": 82482,
+    "devices": 9192,
+    "unknown": 1371
+  },
+  "lead": {
+    "1": [
+      44,
+      55
+    ],
+    "7": [
+      37,
+      44
+    ],
+    "14": [
+      26,
+      30
+    ],
+    "21": [
+      13,
+      16
+    ]
+  },
+  "effects": [
+    {
+      "reference": "plus_XGB",
+      "candidate": "change_rank",
+      "change": 2,
+      "gain_pp": 0.8968609865470852,
+      "interval": [
+        0.0,
+        3.0150753768844223
+      ],
+      "better": 1,
+      "worse": 0,
+      "added": 3,
+      "lost": 1,
+      "unknown_change": -17,
+      "worst": -38,
+      "best": 25,
+      "periods": [
+        [
+          13,
+          6,
+          6
+        ],
+        [
+          12,
+          2,
+          2
+        ],
+        [
+          33,
+          8,
+          8
+        ],
+        [
+          18,
+          3,
+          3
+        ],
+        [
+          24,
+          4,
+          4
+        ],
+        [
+          19,
+          6,
+          6
+        ],
+        [
+          15,
+          2,
+          2
+        ],
+        [
+          18,
+          3,
+          3
+        ],
+        [
+          13,
+          8,
+          8
+        ],
+        [
+          25,
+          7,
+          7
+        ],
+        [
+          16,
+          5,
+          3
+        ],
+        [
+          17,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "reference": "ET",
+      "candidate": "plus_XGB",
+      "change": 9,
+      "gain_pp": 4.0358744394618835,
+      "interval": [
+        1.5871447393186524,
+        6.829268292682927
+      ],
+      "better": 6,
+      "worse": 0,
+      "added": 16,
+      "lost": 7,
+      "unknown_change": 3,
+      "worst": -55,
+      "best": 76,
+      "periods": [
+        [
+          13,
+          6,
+          6
+        ],
+        [
+          12,
+          2,
+          2
+        ],
+        [
+          33,
+          8,
+          7
+        ],
+        [
+          18,
+          3,
+          3
+        ],
+        [
+          24,
+          4,
+          4
+        ],
+        [
+          19,
+          6,
+          6
+        ],
+        [
+          15,
+          2,
+          1
+        ],
+        [
+          18,
+          3,
+          2
+        ],
+        [
+          13,
+          8,
+          6
+        ],
+        [
+          25,
+          7,
+          5
+        ],
+        [
+          16,
+          3,
+          1
+        ],
+        [
+          17,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "reference": "base_rank",
+      "candidate": "change_rank",
+      "change": 0,
+      "gain_pp": 0.0,
+      "interval": [
+        -3.2389132553606235,
+        3.3980582524271843
+      ],
+      "better": 4,
+      "worse": 4,
+      "added": 7,
+      "lost": 7,
+      "unknown_change": -18,
+      "worst": -43,
+      "best": 25,
+      "periods": [
+        [
+          13,
+          6,
+          6
+        ],
+        [
+          12,
+          2,
+          2
+        ],
+        [
+          33,
+          8,
+          7
+        ],
+        [
+          18,
+          3,
+          4
+        ],
+        [
+          24,
+          4,
+          5
+        ],
+        [
+          19,
+          6,
+          8
+        ],
+        [
+          15,
+          2,
+          1
+        ],
+        [
+          18,
+          3,
+          2
+        ],
+        [
+          13,
+          8,
+          6
+        ],
+        [
+          25,
+          7,
+          8
+        ],
+        [
+          16,
+          5,
+          5
+        ],
+        [
+          17,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "reference": "base_rank",
+      "candidate": "change_rank",
+      "change": 0,
+      "gain_pp": 0.0,
+      "interval": [
+        -3.2389132553606235,
+        3.3980582524271843
+      ],
+      "better": 4,
+      "worse": 4,
+      "added": 7,
+      "lost": 7,
+      "unknown_change": -18,
+      "worst": -43,
+      "best": 25,
+      "periods": [
+        [
+          13,
+          6,
+          6
+        ],
+        [
+          12,
+          2,
+          2
+        ],
+        [
+          33,
+          8,
+          7
+        ],
+        [
+          18,
+          3,
+          4
+        ],
+        [
+          24,
+          4,
+          5
+        ],
+        [
+          19,
+          6,
+          8
+        ],
+        [
+          15,
+          2,
+          1
+        ],
+        [
+          18,
+          3,
+          2
+        ],
+        [
+          13,
+          8,
+          6
+        ],
+        [
+          25,
+          7,
+          8
+        ],
+        [
+          16,
+          5,
+          5
+        ],
+        [
+          17,
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "data": {
+    "2014": {
+      "rows": 12582414,
+      "drives": 47793,
+      "dupe_rows": 0,
+      "sha": "a16ae31ab9b5ac73fcd64554e4d4d49cdbcd2a22bcae73bcebcf0426ce859ef5"
+    },
+    "2015": {
+      "rows": 17509251,
+      "drives": 62898,
+      "dupe_rows": 0,
+      "sha": "141fdec3c8bce5523ce652a775ddcfead7066a403596fc1113a07319f0054c9a"
+    }
+  },
+  "operation": "hold",
+  "economic_value": null
+}

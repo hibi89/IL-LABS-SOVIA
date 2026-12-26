@@ -1,5 +1,7 @@
 # IL LABS / SOVIA
 
+**[ML 연구 중단 사유 · 실험 기록 · 재개 절차](docs/ml-research-2026/README.md)** · 독자 예측 엔진의 개발을 중단했다. 기존 1.3과 SOVIA 연동은 유지한다.
+
 **[검토 시간 분석 1.3 실행 파일](examples/IL-LABS-ML-1.3.html)** · [개발팀 확인 기록](docs/ML-130-REVIEW.md) · [사용법](docs/ML-STUDIO.md) · [드문 조합 연구](docs/ML-LOCAL-SUPPORT.md) · [접수 대조](docs/ML-RECEIPTS.md) · [오차 검증](docs/ML-STUDIO-EVIDENCE.md) · [SOVIA 이력 대조](docs/ML-FEEDBACK.md)
 
 GitHub에서 실행 파일의 Download raw file을 눌러 저장한 뒤 Chrome 또는 Edge에서 엽니다. **예제 · 드문 조합**을 열면 슬라이더 하나로 업무 비중과 지연 가정을 비교합니다. 이 실험값은 사용자 파일이나 기본 합계에 반영하지 않습니다. 모든 계산은 로컬에서 합니다. **접수 불일치** 예제에서는 600건 중 사라진 18건을 확인할 수 있습니다. 별도 접수 목록 없이 검토 기록만 분석할 수도 있습니다. 기존 7개 팀의 예제와 SOVIA 공통 예측은 그대로 유지합니다.
