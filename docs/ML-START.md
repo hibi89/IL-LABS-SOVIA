@@ -1,8 +1,8 @@
 # SOVIA ML · 해커톤 개발팀 시작점
 
-[검토 시간 분석 1.2](../examples/IL-LABS-ML-1.2.html) · [PC 사용법](ML-STUDIO.md) · [기존 예측 대조](ML-FEEDBACK.md)
+[검토 시간 분석 1.3](../examples/IL-LABS-ML-1.3.html) · [PC 사용법](ML-STUDIO.md) · [기존 예측 대조](ML-FEEDBACK.md)
 
-Python 없이 설명할 때는 위 HTML을 내려받아 열고 **일반 검토 → 업무 조건 설정 → 처리 지연 → 접수 불일치** 순으로 확인하세요. 600건의 합성 자료로 계산합니다. 공통 API를 붙이는 팀은 아래 예제를 유지하세요.
+Python 없이 설명할 때는 위 HTML을 내려받아 열고 **일반 검토 → 드문 조합 → 처리 지연 → 접수 불일치** 순으로 확인하세요. 600건의 합성 자료로 계산합니다. 공통 API를 붙이는 팀은 아래 예제를 유지하세요.
 
 > **[ML05–10 · 검토 시간과 기한 초과 분석](ML-OPS.md)** · Python 3.11에서 `python -m sovia_ml examples/ops/review.json` 실행. 합성 데모만 검증했고 BOA는 기존 규칙을 유지합니다. 아래 ML01–04는 주간 분석과 기존 예제입니다.
 

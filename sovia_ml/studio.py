@@ -196,7 +196,7 @@ def session(raw, as_of, cuts=None, *, receipts=None):
     actuals = [r["outcome"] for r in train+dev+final
                if r["available_at"] is not None and r["available_at"] < as_of]
     history = dict(complete=len(actuals),mean=fmean(actuals) if actuals else None)
-    report = dict(history=history,schema="il.review/1",version="1.2.0",source=scope["source"] if declared else "unspecified",
+    report = dict(history=history,schema="il.review/1",version="1.3.0",source=scope["source"] if declared else "unspecified",
                 as_of=as_of,start=train[0]["at"],last=final[-1]["at"],cuts=[start,test],
                 rows=len(train)+len(dev)+len(final),excluded_future=len(rows)-len(train)-len(dev)-len(final),
                 train=dict(total=len(train),completed=models.complete,fit=models.lad.n,reason=fit_status),

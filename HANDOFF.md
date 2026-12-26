@@ -1,8 +1,16 @@
 # HANDOFF — IL-LABS-SOVIA
 
-**[검토 시간 분석 1.2 실행 파일](examples/IL-LABS-ML-1.2.html)** · [사용법](docs/ML-STUDIO.md) · [접수 대조 실험](docs/ML-RECEIPTS.md) · [모델 검증](docs/ML-STUDIO-EVIDENCE.md) · [SOVIA 이력 대조](docs/ML-FEEDBACK.md)
+**[검토 시간 분석 1.3 실행 파일](examples/IL-LABS-ML-1.3.html)** · [개발팀 확인 기록](docs/ML-130-REVIEW.md) · [사용법](docs/ML-STUDIO.md) · [드문 조합 연구](docs/ML-LOCAL-SUPPORT.md) · [접수 대조](docs/ML-RECEIPTS.md) · [오차 검증](docs/ML-STUDIO-EVIDENCE.md) · [SOVIA 이력 대조](docs/ML-FEEDBACK.md)
 
-### ML20 보완 · 2026-12-26 UTC
+### 2026-12-26 UTC · 검토 시간 분석 1.3.0
+
+- SOVIA 작업 브랜치는 feature/sovia-ml, 기준 main은 32bc245cf5ff81a951504eca2dd2994ac44f0502다. 독립판은 로컬 feature/review-studio의 undefined다. 이전 GitHub 호환 사본과 [Windows 로컬 오류 응답 수정](docs/ML-BRIDGE-RECOVERY.md)은 ddd44e0abc166ce02e4d877f2fdb87eb2d4ac4bc에서 확인할 수 있다.
+- HTML 하나를 받아 열고 **예제 · 드문 조합**을 선택한다. 슬라이더를 움직이면 보통 업무와 드문 업무의 비중에 따라 참고값과 지연 가정이 달라진다. 실험값은 기본 합계와 내보낸 파일에 넣지 않는다. 자기 파일 분석에는 추가 조건을 활성화하지 않는다.
+- 160개 합성 이력의 새 100건씩에서 선형 113 → 137묶음, 상호 작용 113 → 143묶음을 실험으로 비교할 수 있었다. 두 경우를 합쳐 115,200개 입력 조건에서 보류 건수와 추가 비교 대상 및 값을 대조했다. 입력에는 단서가 없고 소요 시간만 8분 늘면 새 조건 대부분을 5분 넘게 과소 추정했다. [고정한 기준과 수치](docs/ML-LOCAL-SUPPORT.md)를 보존했다.
+- 처음 두 명령은 `python -m unittest discover`, `python -m benchmarks.verify`다. 이어서 [화면과 두 실행 경로의 회귀](docs/ML-STUDIO.md#개발자-재현), `python -m benchmarks.support_verify --all`로 범위를 확인한다. 별도 표본과 결과 목록이 있으면 [예측 전달 대조](docs/ML-FEEDBACK.md)부터 한다. 기존 단건 전달은 ops-1을 유지한다.
+- 다음에는 독립적으로 확인되는 새 접수 기간의 실제 도착 지연·원천 누락과 기준 복귀 비용을 비교한다. 실측 자료 사용 권한, 독립 검토, 비용 단가와 운영 성능을 확보하기 전까지 자동 승격은 없다. 실측·QE 공동 실행·운영 배포는 NOT_RUN이다. 이전판으로 돌아갈 때는 [1.2](examples/IL-LABS-ML-1.2.html)를 쓴다.
+
+### 이전 기록 · 1.2
 
 독립 실행판 1.2.0의 로컬 소스는 feature/review-studio의 a276e2251e5909668865c786d5a296fda76e3620이다. 작업 브랜치 feature/sovia-ml의 이전 판본 d2c146a685006692642eba23b8d9631f9e0fd4af와 1.1 HTML을 보존했다. 새 HTML의 SHA-256은 `50c5c1fccdf27df569499ac87413951cce17d081b7ab5b955405a4dc1c9b4ae9`다.
 

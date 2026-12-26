@@ -414,7 +414,7 @@ function safeguards(reference,points,test,now,types) {
           large,error_threshold:limit,affected,reasons};
 }
 let activePlan=null;
-function planner(r,model,train,final,points,aliases) {
+function planner(r,model,train,final,points,aliases,study) {
   const profiles=new Map(), method=r.chosen, allowed=r.display==="preview";
   if(allowed) for(const stats of r.segments) {
     if(stats.completed<30||stats.total<30) continue;
@@ -473,7 +473,45 @@ function planner(r,model,train,final,points,aliases) {
       total:fail?null:Number(sum(plans.map(p=>p.total)).toFixed(6)),
       baseline_total:fail?null:sum(plans.map(p=>p.baseline*p.quantity)),advisory_only:true,deployment:"hold"};
   }
-  return {estimate,options,batch};
+  function compare(items) {
+    if (!study || r.source!=="synthetic" || !allowed) return null;
+    const ordinary=batch(items);
+    if(ordinary.status!=="abstained" || Object.values(ordinary.blocked).some(x=>x!=="sparse_combination"))return null;
+    const details=[];
+    let simulated=0,base=0,affected=0;
+    for(const [index,{kind,lines,exceptions,quantity}] of items.entries()){
+      const official=estimate(kind,lines,exceptions,quantity);
+      let minutes=official.estimate, baseline=official.baseline;
+      if(official.status!=="preview"){
+        if(official.reason!=="sparse_combination" || ![3,4].includes(official.support))return null;
+        const [dx,dy]=profiles.get(kind).bounds.map(([a,b])=>a===b?0:Math.max(1,Math.floor((b-a)*15/100)));
+        const observed=[];
+        for(const [i,p] of study.predictions.entries()){
+          const row=study.rows[i];
+          if(row.kind!==kind || p.reason || !known(p,r.cuts[1]) || row.lines===null || row.exceptions===null)continue;
+          if(Math.abs(row.lines-lines)>dx || Math.abs(row.exceptions-exceptions)>dy)continue;
+          const error=Math.abs(p.actual-p.estimate);
+          observed.push([error,Math.abs(p.actual-p.baseline)-error]);
+        }
+        if(observed.length<2)return null;
+        const peak=Math.max(...observed.map(p=>p[0])), gain=mean(observed.map(p=>p[1]));
+        if(peak>5 || gain<.5)return null;
+        const values=model.predict({kind,lines,exceptions});
+        if(values[method][1])return null;
+        minutes=values[method][0];
+        baseline=values.by_kind[0];
+        details.push({row:index+1,quantity,train:official.support,selection:observed.length,
+          largest_error:peak,mean_gain:gain,minutes,baseline});
+        affected+=quantity;
+      }
+      simulated+=quantity*minutes;
+      base+=quantity*baseline;
+    }
+    return {status:"example_only",rows:items.length,quantity:ordinary.quantity,
+      simulated_minutes:Number(simulated.toFixed(6)),type_reference_minutes:base,
+      affected,extra_if_eight_minutes_later:8*affected,details,advisory_only:true,deployment:"hold"};
+  }
+  return {estimate,options,batch,compare};
 }
 function readiness(raw,as_of,receipts=null) {
   const {rows,source,match}=verified(raw,as_of,receipts);
@@ -485,7 +523,7 @@ function readiness(raw,as_of,receipts=null) {
     types:new Set(seen.map(r=>r.kind)).size,distinct_times:new Set(seen.map(r=>r.at)).size,
     needed:Math.max(0,240-seen.length),deployment:"hold"};
 }
-function analyze(raw,as_of,cuts=null,receipts=null) {
+function analyze(raw,as_of,cuts=null,receipts=null,experiment=false) {
   activePlan=null;
   const {rows,source,aliases,match}=verified(raw,as_of,receipts);
   const valid=t=>Number.isInteger(t)&&t>0&&t<=MAX;
@@ -528,13 +566,14 @@ function analyze(raw,as_of,cuts=null,receipts=null) {
   }
   const actuals=visible.filter(row=>known(row,as_of)).map(row=>row.actual);
   const history={complete:actuals.length,mean:mean(actuals)};
-  const report={history,schema:"il.review/1",version:"1.2.0",source,as_of,start:train[0].at,last:final.at(-1).at,
+  const report={history,schema:"il.review/1",version:"1.3.0",source,as_of,start:train[0].at,last:final.at(-1).at,
     cuts,rows:n,excluded_future:rows.length-n,train:model.train,development,evaluation,chosen,
     comparisons,feedback,safeguards:guards,issues,display:issues.length?"hold":"preview",timeline:timeline(points,as_of),
     segments:kinds,advisory_only:true,deployment:"hold",independent_review:"NOT_RUN",net_benefit:null};
   if(match) report.receipts=match;
-  activePlan=planner(report,model,train,final,points,aliases);
+  const study=experiment&&source==="synthetic"?{rows:dev,predictions:d[chosen]}:null;
+  activePlan=planner(report,model,train,final,points,aliases,study);
   return report;
 }
-return {analyze,time,readiness,options:()=>activePlan.options,estimate:(...args)=>activePlan.estimate(...args),batch:items=>activePlan.batch(items)};
+return {analyze,time,readiness,options:()=>activePlan.options,estimate:(...args)=>activePlan.estimate(...args),batch:items=>activePlan.batch(items),compare:items=>activePlan.compare(items)};
 })();

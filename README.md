@@ -1,8 +1,8 @@
 # IL LABS / SOVIA
 
-**[검토 시간 분석 1.2 실행 파일](examples/IL-LABS-ML-1.2.html)** · [사용법](docs/ML-STUDIO.md) · [접수 대조 실험](docs/ML-RECEIPTS.md) · [모델 검증](docs/ML-STUDIO-EVIDENCE.md) · [SOVIA 이력 대조](docs/ML-FEEDBACK.md)
+**[검토 시간 분석 1.3 실행 파일](examples/IL-LABS-ML-1.3.html)** · [개발팀 확인 기록](docs/ML-130-REVIEW.md) · [사용법](docs/ML-STUDIO.md) · [드문 조합 연구](docs/ML-LOCAL-SUPPORT.md) · [접수 대조](docs/ML-RECEIPTS.md) · [오차 검증](docs/ML-STUDIO-EVIDENCE.md) · [SOVIA 이력 대조](docs/ML-FEEDBACK.md)
 
-GitHub에서 실행 파일의 Download raw file을 눌러 저장한 뒤 Chrome 또는 Edge에서 엽니다. 합성 예제에서 건수와 업무 조건을 바꾸거나 처리 지연을 선택해 보세요. 모든 계산은 로컬에서 합니다. **접수 불일치** 예제에서는 600건 중 사라진 18건을 확인할 수 있습니다. 별도 접수 목록 없이 검토 기록만 분석할 수도 있습니다. 기존 7개 팀의 예제와 SOVIA 공통 예측은 그대로 유지합니다.
+GitHub에서 실행 파일의 Download raw file을 눌러 저장한 뒤 Chrome 또는 Edge에서 엽니다. **예제 · 드문 조합**을 열면 슬라이더 하나로 업무 비중과 지연 가정을 비교합니다. 이 실험값은 사용자 파일이나 기본 합계에 반영하지 않습니다. 모든 계산은 로컬에서 합니다. **접수 불일치** 예제에서는 600건 중 사라진 18건을 확인할 수 있습니다. 별도 접수 목록 없이 검토 기록만 분석할 수도 있습니다. 기존 7개 팀의 예제와 SOVIA 공통 예측은 그대로 유지합니다.
 
 > **2026-12-26 · [ML11–14 독립 실행판](docs/ML-STANDALONE.md) · [공통 JSON과 후속 검증](docs/ML-EXCHANGE.md)**
 > 검토 시간만 파일로 교환한다. 합성 기간 비교와 입력 변화로 감지할 수 없는 지연 시험을 완료했다. QE 공동 실행과 실측 검증은 NOT_RUN이다.

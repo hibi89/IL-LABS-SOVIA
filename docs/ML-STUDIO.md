@@ -1,4 +1,4 @@
-# 검토 시간 분석 · 1.2
+# 검토 시간 분석 · 1.3
 
 **검토 기록을 넣으면 다음 일감의 순수 작업 시간을 가늠하고, 지금 수치를 믿기 어려운 이유를 확인할 수 있습니다.** 계정이나 인터넷은 필요 없습니다. 실제 업무를 배정하거나 승인하지 않습니다.
 
@@ -16,6 +16,12 @@
 ```
 
 한 번에 최대 100줄, 합계 1,000건입니다. 배치 계산은 동일 분석에 속한 가상 업무만 허용합니다. 다른 조직·정책이나 파일의 유형 번호를 재사용하지 마세요. 업무 구성과 처리 방식이 바뀌면 과거 평균도 틀릴 수 있습니다. 합계는 사람 한 명이 순서대로 일한 시간을 합친 값입니다. 휴식·대기·병렬 처리·납기 보장을 포함하지 않습니다.
+
+## 드문 업무가 섞일 때의 합성 실험
+
+**예제 · 드문 조합**을 선택하면 비교 창이 열립니다. 총 100건 중 비슷한 학습 사례가 4개뿐인 드문 업무를 1~99건으로 바꿔 보세요. 화살표 키로도 조작할 수 있습니다. 기본 계산은 해당 조건을 계속 보류합니다. 별도로 모델 선택 기간의 유사 사례를 더 살펴보면 어떤 차이가 있는지, 드문 업무에만 8분씩 지연이 생기면 총시간이 어떻게 바뀌는지 비교합니다. 8분은 사용자가 바꾼 업무 비중에 적용하는 가정입니다.
+
+**조건 직접 입력**에서 같은 예제의 수량이나 조건을 바꿀 수 있습니다. 조건별 기준과 실험 기준을 모두 충족하지 못한 업무가 한 줄이라도 있으면 해당 묶음을 추정하지 않습니다. 실험값을 합계에 적용하거나 보고서에 넣을 수 없습니다. 같은 입력을 내 CSV로 불러와도 이 추가 비교는 꺼집니다. [실험 결정과 한계](ML-LOCAL-SUPPORT.md)를 확인하세요.
 
 ## 내 기록 준비
 
@@ -64,18 +70,19 @@
 Python 3.11 표준 라이브러리만으로 실행 파일을 만듭니다. 기존 경로를 덮어쓰지 않습니다. 이전 단건·정책·주간 입력은 그대로 동작합니다.
 
 ```sh
-python studio_web.py IL-LABS-ML-1.2.html
-python standalone.py IL-LABS-ML-1.2.pyz
-python -I -S IL-LABS-ML-1.2.pyz review --example nonlinear
-python -I -S IL-LABS-ML-1.2.pyz review --example linear --plan k001 15 2 30
-python -I -S IL-LABS-ML-1.2.pyz review --csv records.csv --check
-python -I -S IL-LABS-ML-1.2.pyz review --csv records.csv --receipts receipts.csv --check
-python -I -S IL-LABS-ML-1.2.pyz review --csv records.csv --receipts receipts.csv
-python -I -S IL-LABS-ML-1.2.pyz review --csv records.csv --as-of 2026-01-27T00:00:00Z --cuts 1768305600 1768737600
-python -I -S IL-LABS-ML-1.2.pyz review --example linear --batch examples/workload/mix.json
+python studio_web.py IL-LABS-ML-1.3.html
+python standalone.py IL-LABS-ML-1.3.pyz
+python -I -S IL-LABS-ML-1.3.pyz review --example nonlinear
+python -I -S IL-LABS-ML-1.3.pyz review --example sparse --batch examples/workload/sparse.json
+python -I -S IL-LABS-ML-1.3.pyz review --example linear --plan k001 15 2 30
+python -I -S IL-LABS-ML-1.3.pyz review --csv records.csv --check
+python -I -S IL-LABS-ML-1.3.pyz review --csv records.csv --receipts receipts.csv --check
+python -I -S IL-LABS-ML-1.3.pyz review --csv records.csv --receipts receipts.csv
+python -I -S IL-LABS-ML-1.3.pyz review --csv records.csv --as-of 2026-01-27T00:00:00Z --cuts 1768305600 1768737600
+python -I -S IL-LABS-ML-1.3.pyz review --example linear --batch examples/workload/mix.json
 ```
 
-예제 전용 경계는 자신의 파일 시각에 맞게 바꿉니다. CLI에서 --check는 예측 없이 입력 상태를 확인합니다. --receipts는 별도 8열 파일입니다. 불일치하면 종료 코드 2, receipt_mismatch와 집계만 반환합니다. receipts 필드가 없으면 미대조입니다. --plan의 k001은 첫 유형, 나머지는 항목 수·예외 수·건수입니다. --batch는 현재 파일의 유형 별칭을 쓰는 JSON 배열입니다. 정상 종료는 분석 수행을 뜻합니다. display, issues, scenario.status를 확인하세요. deployment는 항상 hold입니다. 이전 판본으로 복귀할 때는 이미 보관한 독립 실행판 1.1.0 또는 1.0.0을 사용하세요. 이전 판본은 접수 목록을 대조하지 않습니다.
+예제 전용 경계는 자신의 파일 시각에 맞게 바꿉니다. CLI에서 --check는 예측 없이 입력 상태를 확인합니다. --receipts는 별도 8열 파일입니다. 불일치하면 종료 코드 2, receipt_mismatch와 집계만 반환합니다. receipts 필드가 없으면 미대조입니다. --plan의 k001은 첫 유형, 나머지는 항목 수·예외 수·건수입니다. --batch는 현재 파일의 유형 별칭을 쓰는 JSON 배열입니다. 정상 종료는 분석 수행을 뜻합니다. display, issues, scenario.status를 확인하세요. deployment는 항상 hold입니다. 이전 판본으로 복귀할 때는 이전에 보관한 독립 실행판을 사용하세요. 1.2.0은 접수 대조를 지원하며 1.1.0 이하에는 해당 기능이 없습니다. 1.2.0 이하에서는 드문 조합 예제를 지원하지 않습니다.
 
 ```sh
 python -m unittest discover
@@ -85,7 +92,7 @@ python -m benchmarks.receipts
 python -m benchmarks.parity --all
 python -m benchmarks.stress
 python -m benchmarks.receipt_parity
-python web_smoke.py IL-LABS-ML-1.2.html
+python web_smoke.py IL-LABS-ML-1.3.html
 ```
 
 마지막 네 검사는 개발 환경에서만 Node.js와 Python Playwright 및 Chromium을 사용합니다. 웹 실행 파일은 네트워크·서버·외부 패키지가 필요 없습니다. 실험 수치와 적용 한계는 [기존 검증 기록](ML-STUDIO-EVIDENCE.md)과 [접수 목록 시험](ML-RECEIPTS.md)을 참조하세요.

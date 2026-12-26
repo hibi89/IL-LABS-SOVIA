@@ -97,7 +97,37 @@ $("tabs").onkeydown=e=>{
   tab(next.id);next.focus();
 };
 let planOptions=[], ticket=0, proposal=null, applied=null;
-function batchDialog() {
+function mixDialog() {
+  if(!current || current.display!=="preview" || $("scenario").value!=="sparse")return;
+  proposal=null;
+  openDialog("드문 업무가 섞이면?",'<p>100건 중 드문 업무가 몇 건인지 바꿔 보세요. 예제에서만 다른 기간의 기록을 더해 비교합니다.</p>'+
+    '<div class="mixCard"><div class="mixNumbers"><span>일반 업무 <b id="commonN">80건</b></span>'+
+    '<label for="rareCount">드문 업무 <b id="rareN">20건</b></label></div>'+
+    '<input type="range" id="rareCount" min="1" max="99" step="1" value="20" aria-label="100건 중 드문 업무 건수">'+
+    '<div class="mixLimits"><span>드문 업무 1건</span><span>99건</span></div></div>'+
+    '<div id="planAnswer" role="status" aria-live="polite"></div>'+
+    '<div class="row line"><button id="manualMix">조건 직접 입력</button><button class="primary" id="finishMix">닫기</button></div>');
+  const redraw=()=>{
+    const n=$("rareCount").valueAsNumber;
+    $("rareN").textContent=n+"건";
+    $("commonN").textContent=(100-n)+"건";
+    $("rareCount").setAttribute("aria-valuetext","드문 업무 "+n+"건, 일반 업무 "+(100-n)+"건");
+    $("rareCount").style.setProperty("--pct",(n-1)/98*100+"%");
+    $("planAnswer").setAttribute("aria-busy","true");
+    worker.postMessage({action:"batch",ticket:++ticket,items:[
+      {kind:"k001",lines:15,exceptions:2,quantity:100-n},
+      {kind:"k002",lines:1,exceptions:0,quantity:n}
+    ]});
+  };
+  $("manualMix").onclick=()=>batchDialog(true);
+  $("finishMix").onclick=()=>$("dialog").close();
+  $("rareCount").oninput=redraw;
+  $("rareCount").focus({preventScroll:true});
+  redraw();
+}
+function batchDialog(manual=false) {
+  if(manual!==true && $("scenario").value==="sparse" && !applied?.batch)return mixDialog();
+  const rare=$("rareCount")?.valueAsNumber||20;
   if(!current || current.display!=="preview" || !planOptions.length)return;
   proposal=null;
   openDialog("여러 업무 합산",'<p>현재 파일의 유형 번호를 사용하세요. 엑셀에서 아래 네 열의 숫자만 복사하거나 쉼표로 구분해 입력하세요.</p>'+
@@ -111,7 +141,9 @@ function batchDialog() {
   $("availableKinds").textContent=planOptions.map(p=>Number(p.kind.slice(1))+"번 "+p.label+
     " (항목 "+p.bounds[0].join("~")+" · 예외 "+p.bounds[1].join("~")+")").join(" / ");
   const defaults=planOptions.slice(0,2).map((p,j)=>[Number(p.kind.slice(1)),...p.typical,j===0?40:60].join(", "));
-  $("orders").value=applied?.batch?applied.text:defaults.join("\n");
+  const special=$("scenario").value==="sparse";
+  if(special)$("dialogTitle").textContent="드문 조합 비교 · 합성 예제";
+  $("orders").value=applied?.batch?applied.text:special?("1, 15, 2, "+(100-rare)+"\n2, 1, 0, "+rare):defaults.join("\n");
   $("orders").oninput=askBatch;
   $("onePlan").onclick=()=>{ticket++;openSingle();};
   $("applyBatch").onclick=()=>{
@@ -147,10 +179,37 @@ function askBatch() {
   warn("계산 중입니다.");
   worker.postMessage({action:"batch",ticket,items});
 }
+function demoComparison(study){
+  if(!study || study.status!=="example_only" || $("scenario").value!=="sparse")return false;
+  const duration=minutes=>{
+    const t=Math.round(minutes);
+    return (t>=60?fmt(Math.floor(t/60),0)+"시간 ":"")+t%60+"분";
+  };
+  const first=study.details[0];
+  const more=study.details.length>1?" 외 "+(study.details.length-1)+"줄":"";
+  const label=$("rareCount")?"드문 업무":$("orders")?first.row+"줄"+more:"이 조건";
+  const n=fmt(study.affected,0), amount=fmt(study.quantity,0);
+  const delay=study.extra_if_eight_minutes_later;
+  $("planAnswer").innerHTML='<div id="trial"><b>기본 계산은 보류했어요.</b>'+
+    '<p>'+label+' · 비슷한 학습 사례가 '+first.train+'건으로 5건보다 적어요.</p>'+
+    '<div class="sample-compare"><span>합성 실험 · '+amount+'건</span><strong>'+duration(study.simulated_minutes)+'</strong>'+
+    '<span>유형별 기준</span><b>'+duration(study.type_reference_minutes)+'</b></div>'+
+    '<p>모델 선택 기간에 비슷한 사례 '+first.selection+'건이 더 있었어요. 가장 큰 오차는 '+fmt(first.largest_error,2)+'분이었어요.</p>'+
+    '<p class="trial-caution">드문 업무 '+n+'건이 각각 8분 더 걸리면 <b>'+duration(delay)+' 추가</b><br>그때의 합계는 '+duration(study.simulated_minutes+delay)+'입니다.</p>'+
+    '<p class="trial-limit">가정에 따른 예제입니다. 이 값은 실제 업무와 저장 보고서에 반영되지 않아요.</p></div>';
+  return true;
+}
 function answerBatch(data) {
-  if(!$("orders") || data.ticket!==ticket)return;
+  if(data.ticket!==ticket || !$("dialog").open)return;
+  if($("rareCount")){
+    if(!demoComparison(data.study))$("planAnswer").textContent="이 조합은 비교할 수 없어요.";
+    $("planAnswer").removeAttribute("aria-busy");
+    return;
+  }
+  if(!$("orders"))return;
   const v=data.batch;
   if(v.status!=="preview"){
+    if(demoComparison(data.study))return;
     const bad=Object.keys(v.blocked);
     const first=v.blocked[bad[0]]==="outside_type_range"?"학습 범위를 벗어났어요.":"가까운 학습 기록이 부족해요.";
     $("planAnswer").textContent=bad[0]+"줄 · "+first+" 전체 "+bad.length+"줄을 확인해야 합계를 계산할 수 있어요.";
@@ -202,6 +261,7 @@ function answerPlan(data) {
   if(!$("planKind") || data.ticket!==ticket) return;
   const v=data.answer;
   if(v.status!=="preview") {
+    if(demoComparison(data.study))return;
     const why={outside_type_range:"이 유형의 학습 범위를 벗어났어요. 위에 표시된 범위 안에서 다시 입력하세요.",
       sparse_combination:"비슷한 이력이 "+v.support+"건뿐이에요. 5건 미만인 조합은 예측을 보류합니다."};
     $("planAnswer").textContent=why[v.reason]||"이 조건으로는 예측을 검증할 수 없어요.";
@@ -215,7 +275,8 @@ function answerPlan(data) {
 }
 function planDefaults() {
   const p=planOptions.find(opt=>opt.kind===$("planKind").value);
-  const v=applied&&!applied.batch&&applied.result.kind===p.kind?[applied.lines,applied.exceptions]:p.typical;
+  const seed=$("scenario").value==="sparse"&&p.kind==="k002"?[1,0]:p.typical;
+  const v=applied&&!applied.batch&&applied.result.kind===p.kind?[applied.lines,applied.exceptions]:seed;
   ["planLines","planExceptions"].forEach((k,j)=>{
     $(k).value=v[j];$(k+"Bounds").textContent="학습 범위 "+p.bounds[j].join("~")+"개";
   });
@@ -454,6 +515,11 @@ function downloadReport() {
   if(current.display==="preview") copy.querySelector("#outTitle").textContent=$("outTitle").textContent+" · "+$("count").value+"건";
   const header=document.querySelector(".bar").cloneNode(true);
   header.querySelector(".nav-actions").remove();
+  copy.querySelector("h1").textContent="검토 시간 분석 보고서";
+  const tag=document.createElement("p");
+  tag.className="report-stamp";
+  tag.textContent="읽기 전용 · IL LABS ML "+current.version+" · 조회 기준 "+stamp(current.as_of)+" (한국 시간)";
+  copy.querySelector(".heading").after(tag);
   const head='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;;style-src &#39;unsafe-inline&#39;;base-uri &#39;none&#39;"><title>검토 시간 분석 보고서 · IL LABS</title>';
   const style=document.querySelector("style").outerHTML;
   download("검토시간-보고서.html","text/html;charset=utf-8",'<!doctype html><html lang="ko"><head>'+head+style+'</head><body>'+document.querySelector(".symbols").outerHTML+header.outerHTML+copy.outerHTML+"</body></html>");
@@ -469,6 +535,7 @@ $("save").onclick=()=>{
 $("guide").onclick=()=>{
   openDialog("처음 사용하는 분께",'<ol><li><b>예제를 바꿔 보세요.</b> 일반 검토는 항목이 늘면 시간이 길어집니다. 복합 조건에서는 항목 수와 예외 수가 함께 영향을 줍니다.</li>'+
     '<li><b>검토 건수를 조절하세요.</b> 최근 조건을 지정하기 전에는 조회 시점의 전체 완료 평균에 건수를 곱합니다. 업무 조건 설정이나 여러 업무 합산을 선택하면 검증한 모델로 계산합니다. 실제 마감 시각과는 차이가 있습니다.</li>'+
+    '<li><b>드문 조합</b> 예제는 학습 이력이 부족한 조건을 다른 기간에서도 확인하면 어떻게 달라지는지 보여 줍니다. 내 파일에는 이 실험을 적용하지 않습니다.</li>'+
     '<li><b>내 CSV 분석</b>에서 양식을 받아 한 조직, 한 정책의 검토 기록을 준비하세요. 이 화면에는 파일을 저장하지 않습니다.</li></ol>'+
     '<h3 class="line">언제 예측을 멈추나요?</h3><p class="subnote">기존보다 나아졌다는 증거가 약하거나 미결과 큰 오차가 늘면 예상 시간을 숨깁니다. 예측이 보류돼도 검증 수치와 이유는 확인할 수 있어요.</p>'+
     '<p class="subnote">처음 50%는 학습, 다음 20%는 모델 선택, 마지막 30%는 별도 평가에 씁니다. 접수 시각이 같을 때는 구간을 함께 옮깁니다. 외부 전송과 자동 실행은 없습니다.</p>'+
@@ -538,6 +605,7 @@ function clearRun() {
   if(worker)worker.terminate();
   worker=null;clearTimeout(timer);runId++;
   current=null;ticket++;applied=null;proposal=null;planOptions=[];
+  $("dialogBody").replaceChildren();
   $("save").disabled=true;
   $("report").hidden=true;$("problem").hidden=true;
   $("context").textContent="새 기록을 분석하고 있어요.";
@@ -626,10 +694,13 @@ function run(raw,id,sample,settings,receipts=null) {
       planOptions=e.data.options||[];
       if(!planOptions.length){worker.terminate();worker=null;}
       if(e.data.error) return fail(e.data.error,e.data.quality,e.data.receipts,e.data.where,sample);
-      try {render(e.data.report,sample);} catch {fail("worker");}
+      try {
+        render(e.data.report,sample);
+        if(sample&&$("scenario").value==="sparse")batchDialog();
+      } catch {fail("worker");}
     };
     worker.onerror=()=>{if(id===runId)fail("worker");};
-    worker.postMessage({raw,receipts,settings,asOf:sample?PRACTICE_END:Math.floor(Date.now()/1000)},receipts?[raw,receipts]:[raw]);
+    worker.postMessage({raw,receipts,settings,experiment:sample&&$("scenario").value==="sparse",asOf:sample?PRACTICE_END:Math.floor(Date.now()/1000)},receipts?[raw,receipts]:[raw]);
     timer=setTimeout(()=>{if(id===runId) fail("timeout");},30000);
   } catch {fail("worker");}
   finally {if(url) URL.revokeObjectURL(url);}

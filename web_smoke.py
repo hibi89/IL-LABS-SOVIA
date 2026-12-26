@@ -3,6 +3,7 @@ from pathlib import Path
 import sys, json, tempfile
 from playwright.sync_api import sync_playwright
 from sovia_ml.practice import example,END
+from sovia_ml.support import practice_case
 from sovia_ml.studio import analyze_csv
 from benchmarks.parity import differences
 from benchmarks.receipts import sample as omitted
@@ -115,6 +116,55 @@ def check(file,shots=None):
         q("guide").click()
         page.keyboard.press("Escape")
         assert not q("dialog").is_visible()
+        scenario("sparse")
+        q("trial").wait_for()
+        assert q("rareCount").input_value()=="20" and "80건" in q("commonN").inner_text()
+        assert "20시간 12분" in q("trial").inner_text()
+        if shots:
+            q("dialog").screenshot(path=str(Path(shots)/"mix.png"))
+        q("rareCount").press("Home")
+        page.get_by_text("8분 추가",exact=False).first.wait_for()
+        assert q("commonN").inner_text()=="99건"
+        q("rareCount").press("End")
+        page.get_by_text("13시간 12분 추가",exact=False).first.wait_for()
+        assert q("commonN").inner_text()=="1건"
+        q("rareCount").fill("20")
+        page.get_by_text("2시간 40분 추가",exact=False).first.wait_for()
+        q("manualMix").click()
+        q("trial").wait_for()
+        assert q("applyBatch").is_disabled()
+        assert "17시간 32분" in q("trial").inner_text() and "2시간 40분 추가" in q("trial").inner_text()
+        if shots:
+            q("dialog").screenshot(path=str(Path(shots)/"compare.png"))
+        q("orders").fill("1,15,2,80\n2,1,0,30")
+        page.get_by_text("4시간 추가",exact=False).or_(page.get_by_text("4시간 0분 추가",exact=False)).first.wait_for()
+        assert q("applyBatch").is_disabled()
+        q("orders").fill("2,1,0,20\n1,400,2,20")
+        page.get_by_text("전체 2줄",exact=False).wait_for()
+        assert not q("trial").count() and q("applyBatch").is_disabled()
+        q("orders").fill("2,1,0,20")
+        q("trial").wait_for()
+        q("onePlan").click()
+        q("planKind").select_option("k002")
+        q("trial").wait_for()
+        assert q("applyPlan").is_disabled() and "8분 추가" in q("trial").inner_text()
+        page.set_viewport_size({"width":320,"height":740})
+        assert q("dialog").evaluate("el=>el.scrollWidth<=el.clientWidth")
+        if shots:
+            q("dialog").screenshot(path=str(Path(shots)/"compare-mobile.png"))
+        q("close").click()
+        page.set_viewport_size({"width":1366,"height":900})
+        q("save").click()
+        unchanged=json.loads(take("numbers").read_bytes())
+        assert "research_comparison" not in unchanged and "scenario" not in unchanged
+        assert unchanged["workload"]["basis"]=="historical_mean"
+        put(practice_case())
+        q("manyPlan").click()
+        q("orders").fill("1,15,2,80\n2,1,0,20")
+        page.get_by_text("전체 1줄",exact=False).wait_for()
+        assert q("applyBatch").is_disabled() and not q("trial").count()
+        q("close").click()
+        print("Example comparison is separate from uploads and official totals",flush=True)
         scenario("nonlinear")
         assert "트리" in q("comparison").inner_text()
         scenario("delay")
@@ -197,6 +247,10 @@ def check(file,shots=None):
         assert copy.locator("#p-models").is_visible()
         assert copy.locator("#p-quality").is_visible()
         assert copy.locator("script").count()==0
+        stamp=copy.locator(".report-stamp").text_content()
+        assert actual["version"] in stamp and "읽기 전용" in stamp and "2026-01-27 09:00:00" in stamp
+        copy.set_viewport_size({"width":320,"height":740})
+        assert copy.evaluate("document.documentElement.scrollWidth<=innerWidth")
         copy.close()
         put(b"\n".join(example().splitlines()[:41]))
         assert q("diagnosis").is_visible()

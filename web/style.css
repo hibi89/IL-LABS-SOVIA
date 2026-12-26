@@ -21,6 +21,7 @@ button.link{background:transparent;border:0;color:var(--blue);padding:0;min-heig
 .nav,.nav-actions,.files,.heading,.row,.forecast-title,.tabline,.qty,footer,.dialog-top,.brand,.privacy{display:flex;align-items:center}
 .nav,.heading,.row,.forecast-title,.tabline,.qty,footer,.dialog-top{justify-content:space-between;gap:12px}
 .nav{min-height:74px}
+.report-stamp{font-size:13px;line-height:1.6;margin:-5px 0 18px;color:#455770}
 .brand{font:bold 20px/1 Arial,sans-serif;letter-spacing:-.055em;white-space:nowrap}
 .logo{background:var(--blue);color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;margin-right:11px}
 .logo svg{width:26px;height:26px}
@@ -205,6 +206,21 @@ dialog .actions button{justify-content:flex-start;padding:13px 16px}
 #changePlan:hover{color:white;background:transparent}
 #activePlan{font-size:13px;color:#e6eeff;margin-top:3px}
 #planAnswer{margin:15px 0 9px;padding:15px;background:#edf3ff;color:#203d73;border-radius:10px}
+.mixCard{border:1px solid var(--line);border-radius:12px;margin-top:16px;padding:15px 18px 12px}
+.mixNumbers,.mixLimits{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mixNumbers{font-size:14px;color:#465a79}
+.mixNumbers label{color:#114fc6}
+.mixNumbers b{font-weight:740;font-size:19px;margin-left:4px;letter-spacing:-.025em}
+.mixLimits{font-size:12px;color:#546887}
+#rareCount{width:100%;height:26px;margin:7px 0 2px;display:block;cursor:pointer;accent-color:#2458d8}
+#rareCount:focus-visible{outline:2px solid #90b0ff;outline-offset:1px;border-radius:6px}
+#planAnswer[aria-busy=true]{opacity:.55}
+#trial .sample-compare{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline;margin:14px 0;padding:11px 14px;background:var(--paper,#fff);border-radius:8px;font-size:13px}
+#trial .sample-compare strong,#trial .sample-compare b{text-align:right;color:#1b49b7}
+#trial .sample-compare b{color:#526483}
+#trial .trial-caution{color:#864520;background:#fff4e5;padding:8px 10px;border-radius:7px;font-size:13px}
+#trial .trial-limit{color:#415474;font-size:12px}
+@media(max-width:460px){#trial .sample-compare{grid-template-columns:1fr;gap:2px}#trial .sample-compare strong,#trial .sample-compare b{text-align:left}}
 #planAnswer strong{font-size:20px}
 #planAnswer p{margin-top:6px}
 .planform{margin-top:15px}

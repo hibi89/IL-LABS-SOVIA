@@ -3,9 +3,9 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 import sys
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 MODULES = ("__init__", "__main__", "core", "adapters", "models", "operations",
-           "intake", "feedback", "studio", "planning", "forest", "practice", "review_cli")
+           "intake", "feedback", "studio", "planning", "forest", "practice", "review_cli", "support")
 ENTRY = """import sys
 from sovia_ml.__main__ import main
 if sys.argv[1:] == ["--version"]:
