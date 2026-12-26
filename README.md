@@ -1,16 +1,8 @@
 # IL LABS / SOVIA
 
-## ML · QE 작업방 시작점
+[현행 구성 원칙](docs/ENGINE-SCOPE.md) · [해커톤 구성](https://github.com/hibi89/hackathon-command-center-2026/blob/main/projects/SOVIA.md) · [연구 기준](docs/AUTONOMOUS-RESEARCH.md)
 
-**[장기 역할 분담과 첫 공동 시험](docs/ML-QE.md)** · 2026-12-26 설계 기준
-
-ML은 지연과 비용을 예측하고, QE는 반례와 재발을 찾는다. 두 엔진은 각각 개발·검수·배포한다. SOVIA에서 버전이 명시된 기록으로 연결하고, 업무 권한은 BOA가, 관찰은 ORBIT이 맡는다. 공동 실험은 아직 실행 전이다.
-
-## 2026-12-25 · 해커톤 적용 범위
-
-[일곱 작품 구성과 검증 현황](https://github.com/hibi89/hackathon-command-center-2026/blob/main/projects/SOVIA.md) · [ML 분석 설계](docs/ML-ANALYSIS.md) · [연구 기준](docs/AUTONOMOUS-RESEARCH.md)
-
-BOA는 업무 권한을 관리하고 ORBIT은 실행을 관찰한다. Simulation Lab에서 장애를 재현하고 QE로 추가 시험을 설계한다. ML은 검토 시간과 지연을 예측하는 후보로 평가한다. 각 출품작은 자체 예제로 동작하도록 설계하며 공통 모듈 도입 여부와 성능은 별도로 검증한다.
+BOA가 권한을 관리하고 ORBIT이 실행을 관찰한다. Simulation Lab과 QE로 실패와 회귀를 검증한다. 자체 ML 엔진을 제외한다.
 
 **AI가 어떤 데이터를 사용하고 무엇을 실행했는지 추적하고, 그 결과가 승인한 내용과 일치하는지 확인하는 AX 플랫폼**
 

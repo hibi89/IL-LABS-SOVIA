@@ -1,3 +1,5 @@
+> 2026-12-26 · [현행 구성 원칙](docs/ENGINE-SCOPE.md) 적용. 자체 ML은 제외하고 QE를 독립 실행한다.
+
 # AGENTS — IL-LABS-SOVIA
 
 Project: SOVIA | AX platform design for AI agent operations and data access control. Independent work area for parallel implementation.

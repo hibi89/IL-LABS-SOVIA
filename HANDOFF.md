@@ -1,3 +1,5 @@
+> 2026-12-26 · [현행 구성 원칙](docs/ENGINE-SCOPE.md) 적용. 자체 ML은 제외하고 QE를 독립 실행한다.
+
 # HANDOFF — IL-LABS-SOVIA
 
 State: P0_BOOTSTRAPPED. Product code: NOT_STARTED. P2: NOT_RUN.
