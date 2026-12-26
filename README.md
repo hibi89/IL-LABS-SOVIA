@@ -5,6 +5,11 @@
 > **해커톤 개발팀 · [공통 ML 시작하기](docs/ML-START.md)**
 > Python 3.11 환경에서 `python -m sovia_ml.demo`로 7개 합성 사례를 실행하세요. [API](docs/ML-API.md) · [비교 결과](docs/ML-EVALUATION.md) · [작업 범위](docs/ML-SCOPE.md)
 > **Hackathon teams** — [Offline examples and integration guide](docs/ML-START.md). Read-only estimates. Check each event’s code reuse rules before integrating.
+## ML · QE 작업방 시작점
+
+**[장기 역할 분담과 첫 공동 시험](docs/ML-QE.md)** · 2026-12-26 설계 기준
+
+ML은 지연과 비용을 예측하고, QE는 반례와 재발을 찾는다. 두 엔진은 각각 개발·검수·배포한다. SOVIA에서 버전이 명시된 기록으로 연결하고, 업무 권한은 BOA가, 관찰은 ORBIT이 맡는다. 공동 실험은 아직 실행 전이다.
 
 ## 2026-12-25 · 해커톤 적용 범위
 
